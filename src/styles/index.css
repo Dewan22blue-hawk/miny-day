@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid #e8c574;
+    outline-offset: 2px;
+  }
+}
+
+.paper-grain {
+  background-color: #faf6f0;
+  background-image: radial-gradient(rgba(43, 38, 37, 0.045) 0.75px, transparent 0.75px);
+  background-size: 14px 14px;
+}
+
+.crimson-linen {
+  background-color: #9e1b24;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(232, 197, 116, 0.12), transparent 46%),
+    radial-gradient(circle at 82% 85%, rgba(92, 10, 16, 0.45), transparent 52%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+}
+
+.notebook-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(138, 98, 27, 0.14) 31px,
+    rgba(138, 98, 27, 0.14) 32px
+  );
+}
+
+.stamp-edge {
+  position: relative;
+  background: #faf6f0;
+  padding: 14px;
+  background-image:
+    radial-gradient(circle at 0 50%, #9e1b24 6px, transparent 6.5px),
+    radial-gradient(circle at 100% 50%, #9e1b24 6px, transparent 6.5px),
+    radial-gradient(circle at 50% 0, #9e1b24 6px, transparent 6.5px),
+    radial-gradient(circle at 50% 100%, #9e1b24 6px, transparent 6.5px);
+  background-size: 20px 20px;
+  background-repeat: repeat-y, repeat-y, repeat-x, repeat-x;
+  background-position: left top, right top, left top, left bottom;
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, var(--sat));
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, var(--sab));
+}
+
+.pb-dock-safe {
+  padding-bottom: calc(6.25rem + var(--sab));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

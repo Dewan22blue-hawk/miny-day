@@ -1,0 +1,332 @@
+import type { AudioTrack, MemoryChapter, MemoryItem, ScrapbookLetter } from '../types/celebration';
+
+/**
+ * ============================================================================
+ * PUSAT DATA PERAYAAN "DENNY & RIMA"
+ * ----------------------------------------------------------------------------
+ * Cara mengganti foto asli:
+ * 1. Taruh foto asli kamu di folder `/public/photos/` (misal `/public/photos/01-birthday.jpg`).
+ * 2. Pastikan nama file sama dengan `photoUrl` di bawah, atau ubah `photoUrl`-nya.
+ * 3. Kalau file belum ada, aplikasi otomatis menampilkan kartu keepsake SVG yang rapi.
+ *
+ * Cara mengganti / menambah lagu playlist:
+ * 1. Taruh file MP3 di folder `/public/audio/` (misal `/public/audio/semua-aku-dirayakan.mp3`).
+ * 2. Tambah atau edit item di `AUDIO_PLAYLIST` di bawah.
+ * ============================================================================
+ */
+
+export const CELEBRATION_META = {
+  coupleName: 'Denny & Rima',
+  museumName: 'Museum Galeri Demany',
+  recipientShort: 'Rima',
+  recipientFullName: 'Rima Maharani',
+  currentTitle: 'Rima Maharani, S.Kep.',
+  futureTitle: 'Ns. Rima Maharani, S.Kep.',
+  studyProgram: 'Profesi Ners',
+  birthdayAge: 22,
+  birthDate: '06 Januari 2005',
+  celebrationDate: '06 Januari',
+  anniversaryNote: '06 Januari resmi jadi tanggal ulang tahun kamu sekaligus anniversary kita berdua.',
+  bouquetString: 'iloveyourima',
+} as const;
+
+export const AUDIO_PLAYLIST: AudioTrack[] = [
+  {
+    id: 'semua-aku-dirayakan',
+    title: 'Semua Aku Dirayakan',
+    artist: 'Nadin Amizah',
+    src: '/audio/semua-aku-dirayakan.mp3',
+    note: 'Karena hari ini semua tentang kamu yang layak banget dirayakan.',
+    cassetteColor: '#8B1E28',
+    fallbackChords: [
+      [261.63, 329.63, 392.0, 493.88],
+      [220.0, 261.63, 329.63, 392.0],
+      [174.61, 220.0, 261.63, 329.63],
+      [196.0, 246.94, 293.66, 392.0],
+    ],
+  },
+  {
+    id: 'blue-yung-kai',
+    title: 'blue',
+    artist: 'yung kai',
+    src: '/audio/blue-yung-kai.mp3',
+    note: 'Vibes hangat buat nemenin kamu baca surat ini pelan-pelan.',
+    cassetteColor: '#263B59',
+    fallbackChords: [
+      [293.66, 369.99, 440.0, 554.37],
+      [246.94, 293.66, 369.99, 440.0],
+      [196.0, 246.94, 293.66, 369.99],
+      [220.0, 277.18, 329.63, 440.0],
+    ],
+  },
+  {
+    id: 'kita-lewati-berdua',
+    title: 'Kita Lewati Berdua',
+    artist: 'Playlist Denny & Rima',
+    src: '/audio/kita-lewati-berdua.mp3',
+    note: 'Buat setiap fase hidup, termasuk perjuangan Profesi Ners kamu sekarang.',
+    cassetteColor: '#5A3A28',
+    fallbackChords: [
+      [246.94, 311.13, 369.99, 493.88],
+      [220.0, 277.18, 329.63, 440.0],
+      [185.0, 220.0, 277.18, 369.99],
+      [196.0, 246.94, 293.66, 392.0],
+    ],
+  },
+];
+
+export const SCRAPBOOK_LETTERS: Record<'birthday' | 'graduation' | 'anniversary' | 'closing', ScrapbookLetter> = {
+  birthday: {
+    id: 'birthday',
+    tag: 'Chapter 01: 22nd Birthday',
+    heading: 'Selamat Ulang Tahun ke-22, Rima Maharani',
+    dateLabel: '06 Januari 2005 / 06 Januari',
+    paragraphs: [
+      'Happy 22nd birthday, my favorite person. Rasanya selalu bersyukur setiap kali ingat dunia dikasih seseorang sehangat dan sebaik kamu di tanggal 06 Januari 2005.',
+      'Di umur 22 ini, aku cuma pengen kamu tahu kalau semua hal kecil yang kamu lakuin, cara kamu ketawa, sampai cara kamu peduli ke orang lain itu selalu bikin hari-hari aku jauh lebih hidup.',
+    ],
+    signature: 'Selalu sayang kamu, Denny',
+  },
+  graduation: {
+    id: 'graduation',
+    tag: 'Chapter 02: Rima Maharani, S.Kep. & Profesi Ners',
+    heading: 'So Proud of You, Rima Maharani, S.Kep.',
+    dateLabel: 'Next Stop: Ns. Rima Maharani, S.Kep.',
+    paragraphs: [
+      'Selamat sekali lagi buat gelar S1 Keperawatan kamu, Rima Maharani, S.Kep. Aku saksi sendiri gimana capeknya kamu begadang, ngejar tugas, dan tetap kuat sampai akhirnya lulus dengan bangga.',
+      'Sekarang kamu lagi lanjut berjuang di Profesi Ners. Kalau nanti stase lagi padat atau capek banget, ingat ya: kamu gak pernah jalan sendirian. Sebentar lagi resmi jadi Ns. Rima Maharani, S.Kep., dan aku bakal selalu jadi support system nomor satu kamu.',
+    ],
+    signature: 'Fans berat calon Ners, Denny',
+  },
+  anniversary: {
+    id: 'anniversary',
+    tag: 'Chapter 03: Our Official Anniversary',
+    heading: '06 Januari: Resmi Jadi Hari Kita Berdua',
+    dateLabel: 'Birthday + Anniversary Denny & Rima',
+    paragraphs: [
+      'Karena sebelumnya kita belum punya satu tanggal pasti buat anniversary, aku pengen menetapkan 06 Januari sebagai tanggal resmi kita berdua.',
+      'Biar setiap tanggal 06 Januari datang, kita gak cuma ngerayain hari lahir kamu, tapi juga ngerayain perjalanan kita yang terus tumbuh bareng. Happy Anniversary, Rima. Thank you for staying and choosing me every day.',
+    ],
+    signature: 'Yours always, Denny',
+  },
+  closing: {
+    id: 'closing',
+    tag: 'Postscript',
+    heading: 'Untuk Semua Halaman yang Belum Kita Tulis',
+    dateLabel: 'Denny & Rima',
+    paragraphs: [
+      'Semoga web kecil ini bisa jadi tempat pulang digital kita kapan pun kamu lagi kangen, lagi capek habis jaga stase Ners, atau sekadar pengen senyum sendiri.',
+      'Putar kaset playlist kamu di bawah, terus jangan lupa mampir jalan-jalan ke Museum Galeri Demany ya.',
+    ],
+    signature: 'Love you endlessly, Denny',
+  },
+};
+
+export const CHAPTER_LABELS: Record<'all' | MemoryChapter, string> = {
+  all: 'Semua Momen',
+  birthday: '22nd Birthday',
+  graduation: 'Road to S.Kep. & Ners',
+  anniversary: 'Anniversary 06 Jan',
+};
+
+export const MEMORIES: MemoryItem[] = [
+  {
+    id: 'mem-01',
+    title: 'Senyum Favorit Aku',
+    date: '06 Januari',
+    chapter: 'birthday',
+    story: 'Foto yang selalu bikin mood aku langsung naik 100% tiap kali dilihat. Selamat ulang tahun ke-22, Rima Maharani.',
+    photoUrl: '/photos/01-birthday-smile.jpg',
+    aspectRatio: '4/5',
+    featured: true,
+    museumWing: 'birthday',
+    museumSlot: 0,
+    accentTone: '#C73848',
+  },
+  {
+    id: 'mem-02',
+    title: 'Make a Wish di Usia 22',
+    date: '06 Januari',
+    chapter: 'birthday',
+    story: 'Semua doa baik kamu di umur 22 ini, semoga satu per satu kejadian dengan cara yang paling indah.',
+    photoUrl: '/photos/02-birthday-wish.jpg',
+    aspectRatio: '1/1',
+    museumWing: 'birthday',
+    museumSlot: 1,
+    accentTone: '#D4A351',
+  },
+  {
+    id: 'mem-03',
+    title: 'Candid Ketawa Lepas',
+    date: 'Momen Favorit',
+    chapter: 'birthday',
+    story: 'Ini alasan kenapa aku suka diam-diam foto kamu. Ketawa kamu itu beneran menular banget.',
+    photoUrl: '/photos/03-birthday-laugh.jpg',
+    aspectRatio: '4/3',
+    museumWing: 'birthday',
+    museumSlot: 2,
+    accentTone: '#A82633',
+  },
+  {
+    id: 'mem-04',
+    title: 'Kopi & Cerita Sore',
+    date: 'Quality Time',
+    chapter: 'birthday',
+    story: 'Hal sederhana kayak duduk berdua sambil cerita random justru jadi momen yang paling sering aku kangenin.',
+    photoUrl: '/photos/04-birthday-coffee.jpg',
+    aspectRatio: '3/4',
+    museumWing: 'birthday',
+    museumSlot: 3,
+    accentTone: '#8A5A3B',
+  },
+  {
+    id: 'mem-05',
+    title: 'Resmi Rima Maharani, S.Kep.',
+    date: 'Hari Wisuda S1',
+    chapter: 'graduation',
+    story: 'Hari di mana semua lelah kamu terbayar lunas. Lihat kamu pakai toga S.Kep. adalah salah satu momen paling bikin aku bangga.',
+    photoUrl: '/photos/05-wisuda-skep.jpg',
+    aspectRatio: '4/5',
+    featured: true,
+    museumWing: 'graduation',
+    museumSlot: 0,
+    accentTone: '#B88933',
+  },
+  {
+    id: 'mem-06',
+    title: 'Di Balik Layar Skripsi',
+    date: 'Perjuangan S.Kep.',
+    chapter: 'graduation',
+    story: 'Ingat gak betapa hebohnya revisi dan begadang waktu itu? Ternyata kamu hebat banget bisa lewatin semuanya.',
+    photoUrl: '/photos/06-road-to-skep.jpg',
+    aspectRatio: '4/3',
+    museumWing: 'graduation',
+    museumSlot: 1,
+    accentTone: '#5A7364',
+  },
+  {
+    id: 'mem-07',
+    title: 'Langkah Menuju Profesi Ners',
+    date: 'Studi Lanjut Ners',
+    chapter: 'graduation',
+    story: 'Semangat ya buat stase dan praktik Profesi Ners sekarang. Jangan lupa makan dan istirahat, calon Ns. Rima Maharani, S.Kep.',
+    photoUrl: '/photos/07-profesi-ners.jpg',
+    aspectRatio: '1/1',
+    museumWing: 'graduation',
+    museumSlot: 2,
+    accentTone: '#3B6E75',
+  },
+  {
+    id: 'mem-08',
+    title: 'Bunga Buat Sang Sarjana',
+    date: 'Graduation Day',
+    chapter: 'graduation',
+    story: 'Bunga asli bisa layu, tapi rasa bangga aku ke kamu bakal tetap mekar terus di setiap pencapaian kamu berikutnya.',
+    photoUrl: '/photos/08-graduation-bouquet.jpg',
+    aspectRatio: '3/4',
+    museumWing: 'graduation',
+    museumSlot: 3,
+    accentTone: '#9E1B24',
+  },
+  {
+    id: 'mem-09',
+    title: '06 Januari: Hari Jadi Kita',
+    date: '06 Januari',
+    chapter: 'anniversary',
+    story: 'Mulai hari ini, 06 Januari bukan cuma tanggal ulang tahun kamu, tapi juga tanggal resmi anniversary Denny & Rima.',
+    photoUrl: '/photos/09-anniversary-jan06.jpg',
+    aspectRatio: '4/5',
+    featured: true,
+    museumWing: 'anniversary',
+    museumSlot: 0,
+    accentTone: '#9E1B24',
+  },
+  {
+    id: 'mem-10',
+    title: 'Jalan Sore Berdua',
+    date: 'Kita Lewati Berdua',
+    chapter: 'anniversary',
+    story: 'Mau tujuannya dekat atau jauh, selama jalannya bareng kamu, rasanya selalu pas.',
+    photoUrl: '/photos/10-walk-together.jpg',
+    aspectRatio: '4/3',
+    museumWing: 'anniversary',
+    museumSlot: 1,
+    accentTone: '#7D2E3A',
+  },
+  {
+    id: 'mem-11',
+    title: 'Foto Booth & Gaya Random',
+    date: 'Our Silly Side',
+    chapter: 'anniversary',
+    story: 'Terima kasih sudah jadi tempat paling nyaman buat aku jadi diri sendiri tanpa perlu jaim.',
+    photoUrl: '/photos/11-photobooth.jpg',
+    aspectRatio: '1/1',
+    museumWing: 'anniversary',
+    museumSlot: 2,
+    accentTone: '#A34857',
+  },
+  {
+    id: 'mem-12',
+    title: 'Untuk Tahun-Tahun Berikutnya',
+    date: 'Forever Chapter',
+    chapter: 'anniversary',
+    story: 'Masih banyak banget kota, mimpi, dan cerita yang mau aku lewatin bareng kamu, Rima.',
+    photoUrl: '/photos/12-future-us.jpg',
+    aspectRatio: '3/4',
+    museumWing: 'anniversary',
+    museumSlot: 3,
+    accentTone: '#8A621B',
+  },
+];
+
+export const DENNY_MUSEUM_LINES: string[] = [
+  'Happy 22nd birthday, sayang!',
+  'Semangat Profesi Ners-nya ya, calon Ns. Rima Maharani, S.Kep.!',
+  '06 Januari sekarang resmi jadi tanggal anniversary kita berdua.',
+  'Kamu ingat foto yang di sebelah sini gak?',
+  'Bangga banget sama kamu, Rima Maharani, S.Kep.',
+  'Coba jalan ke tengah deh, ada kue 22 dan toga buat kamu.',
+];
+
+/**
+ * Menghasilkan placeholder SVG lokal yang bersih dan jujur jika file foto asli
+ * belum ditaruh di `/public/photos/`. Tidak pernah broken image dan tidak pakai foto stok palsu.
+ */
+export function createKeepsakePlaceholder(item: MemoryItem): string {
+  const safeTitle = item.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const safeDate = item.date.replace(/&/g, '&amp;');
+  const safePath = item.photoUrl.replace(/&/g, '&amp;');
+  const motif =
+    item.chapter === 'graduation'
+      ? `<path d="M200 135 L258 160 L200 185 L142 160 Z" fill="${item.accentTone}" opacity="0.9"/>
+         <path d="M164 173 V198 C164 210 236 210 236 198 V173" fill="none" stroke="${item.accentTone}" stroke-width="4"/>
+         <line x1="252" y1="163" x2="252" y2="205" stroke="#D4A351" stroke-width="3.5"/>
+         <circle cx="252" cy="208" r="5" fill="#D4A351"/>`
+      : item.chapter === 'birthday'
+        ? `<rect x="160" y="170" width="80" height="44" rx="8" fill="${item.accentTone}" opacity="0.88"/>
+           <rect x="170" y="150" width="60" height="22" rx="6" fill="#E8C574"/>
+           <line x1="190" y1="134" x2="190" y2="150" stroke="#FAF6F0" stroke-width="4"/>
+           <line x1="210" y1="134" x2="210" y2="150" stroke="#FAF6F0" stroke-width="4"/>
+           <circle cx="190" cy="129" r="5" fill="#E8C574"/>
+           <circle cx="210" cy="129" r="5" fill="#E8C574"/>`
+        : `<path d="M200 206 C158 176 146 144 168 128 C182 118 195 128 200 139 C205 128 218 118 232 128 C254 144 242 176 200 206 Z" fill="${item.accentTone}" opacity="0.9"/>`;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="400" height="460">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FAF6F0"/>
+        <stop offset="100%" stop-color="#EFE4D4"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="460" fill="url(#bg)"/>
+    <rect x="18" y="18" width="364" height="424" rx="10" fill="none" stroke="${item.accentTone}" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="6 6"/>
+    <circle cx="200" cy="170" r="72" fill="${item.accentTone}" fill-opacity="0.09"/>
+    ${motif}
+    <text x="200" y="286" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#2B2625">${safeTitle}</text>
+    <text x="200" y="316" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5C4E4B">${safeDate}</text>
+    <rect x="52" y="366" width="296" height="36" rx="18" fill="#2B2625" fill-opacity="0.06"/>
+    <text x="200" y="389" text-anchor="middle" font-family="monospace" font-size="11" fill="#5C4E4B">Taruh foto: /public${safePath}</text>
+  </svg>`;
+
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
