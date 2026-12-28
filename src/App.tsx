@@ -25,6 +25,7 @@ function readHashModule(): ModuleId {
 
 function CelebrationShell() {
   const [activeModule, setActiveModule] = useState<ModuleId>(readHashModule);
+  const [pythonInitialStage, setPythonInitialStage] = useState<1 | 2 | 3 | 4>(1);
   const [playlistOpen, setPlaylistOpen] = useState(false);
   const [lightboxState, setLightboxState] = useState<{ items: MemoryItem[]; index: number } | null>(
     null,
@@ -38,7 +39,10 @@ function CelebrationShell() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const navigateTo = (next: ModuleId) => {
+  const navigateTo = (next: ModuleId, options?: { pythonStage?: 1 | 2 | 3 | 4 }) => {
+    if (next === 'python') {
+      setPythonInitialStage(options?.pythonStage ?? 1);
+    }
     setActiveModule(next);
     if (window.location.hash !== `#${next}`) {
       window.history.pushState(null, '', `#${next}`);
@@ -101,7 +105,7 @@ function CelebrationShell() {
                 />
               }
             >
-              <PythonLetterView />
+              <PythonLetterView initialStage={pythonInitialStage} />
             </Suspense>
           )}
 
@@ -115,7 +119,7 @@ function CelebrationShell() {
                 />
               }
             >
-              <BouquetView />
+              <BouquetView onGoToCake={() => navigateTo('python', { pythonStage: 4 })} />
             </Suspense>
           )}
 

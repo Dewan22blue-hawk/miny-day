@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Code2, Maximize2, Orbit, Pause, Play, RefreshCw, RotateCcw } from 'lucide-react';
+import { Cake, Code2, Maximize2, Orbit, Pause, Play, RefreshCw, RotateCcw } from 'lucide-react';
 import { BOUQUET_THEMES, type BouquetThemeId } from './glyphAtlas';
 import { BouquetScene } from './BouquetScene';
 import { BouquetCodeDrawer } from './BouquetCodeDrawer';
@@ -8,7 +8,11 @@ import { useAudioPlayer } from '../../context/AudioContext';
 const OPENING_TEXT = "Real flowers die. These don't.";
 const CLOSING_TEXT = 'Yours, forever.';
 
-export default function BouquetView() {
+interface BouquetViewProps {
+  onGoToCake?: () => void;
+}
+
+export default function BouquetView({ onGoToCake }: BouquetViewProps) {
   const { playSfx } = useAudioPlayer();
   const [themeId, setThemeId] = useState<BouquetThemeId>('pink');
   const [playing, setPlaying] = useState(true);
@@ -189,6 +193,21 @@ export default function BouquetView() {
             >
               <RefreshCw className="h-3.5 w-3.5" />
             </button>
+
+            {onGoToCake && (
+              <button
+                type="button"
+                onClick={() => {
+                  playSfx('chime');
+                  onGoToCake();
+                }}
+                aria-label="Lanjut ke kue ulang tahun 22"
+                className="flex h-11 items-center gap-1.5 rounded-full bg-gold-light px-3.5 text-[11px] font-bold text-ink shadow-md transition-transform active:scale-95 hover:opacity-95"
+              >
+                <Cake className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Tiup Kue 22</span>
+              </button>
+            )}
 
             <button
               type="button"

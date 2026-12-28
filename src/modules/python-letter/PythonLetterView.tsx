@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { AsciiStageCanvas } from './AsciiStageCanvas';
 import { PythonCodePanel } from './PythonCodePanel';
@@ -11,10 +11,19 @@ const STAGES: { id: 1 | 2 | 3 | 4; label: string }[] = [
   { id: 4, label: '4. Kue 22' },
 ];
 
-export default function PythonLetterView() {
+interface PythonLetterViewProps {
+  initialStage?: 1 | 2 | 3 | 4;
+}
+
+export default function PythonLetterView({ initialStage = 1 }: PythonLetterViewProps) {
   const { playSfx } = useAudioPlayer();
-  const [stage, setStage] = useState<1 | 2 | 3 | 4>(1);
+  const [stage, setStage] = useState<1 | 2 | 3 | 4>(initialStage);
   const [isPlaying, setIsPlaying] = useState(true);
+
+  useEffect(() => {
+    setStage(initialStage);
+    setIsPlaying(true);
+  }, [initialStage]);
 
   const handleReplay = () => {
     playSfx('click');

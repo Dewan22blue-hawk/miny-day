@@ -1,5 +1,12 @@
 {
   "skills": {
+    "ascii-animation": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "bd7abd4277202202b552dd051193b97348a69f71f93fa1dc9daadc39419d156a",
+      "skillPath": "skills/ascii-animation/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
+      "sourceType": "github"
+    },
     "vscode-lyric-studio": {
       "commit": "86750556e30b8edae0f565428d0cfd6f9cdf8db1",
       "computedHash": "1876143682f82dfb617f17ca43aa2eaa6ffc800084a30711d3834c7f4435718d",
