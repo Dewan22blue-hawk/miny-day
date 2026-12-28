@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "vscode-lyric-studio": {
+      "commit": "86750556e30b8edae0f565428d0cfd6f9cdf8db1",
+      "computedHash": "1876143682f82dfb617f17ca43aa2eaa6ffc800084a30711d3834c7f4435718d",
+      "skillPath": "SKILL.md",
+      "source": "adityaputrabramasta/vscode-lyric-studio",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

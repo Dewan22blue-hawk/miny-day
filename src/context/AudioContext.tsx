@@ -3,6 +3,7 @@ import { AUDIO_PLAYLIST } from '../data/memories';
 import type { AudioTrack } from '../types/celebration';
 
 export type SfxKind = 'envelope' | 'click' | 'cassette' | 'shutter' | 'chime' | 'pageflip' | 'blow';
+export type RepeatMode = 'all' | 'one' | 'off';
 
 interface AudioContextValue {
   playlist: AudioTrack[];
@@ -11,11 +12,15 @@ interface AudioContextValue {
   isPlaying: boolean;
   isMuted: boolean;
   isFallbackSynth: boolean;
+  isShuffle: boolean;
+  repeatMode: RepeatMode;
   progress: number;
   currentTime: number;
   duration: number;
   seekTo: (seconds: number) => void;
   togglePlay: () => void;
+  toggleShuffle: () => void;
+  cycleRepeat: () => void;
   startPlayback: () => void;
   nextTrack: () => void;
   prevTrack: () => void;
@@ -31,6 +36,8 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [isFallbackSynth, setIsFallbackSynth] = useState(false);
+  const [isShuffle, setIsShuffle] = useState(false);
+  const [repeatMode, setRepeatMode] = useState<RepeatMode>('all');
   const [progress, setProgress] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(46);
@@ -40,15 +47,21 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const synthTimerRef = useRef<number | null>(null);
   const synthTimeRef = useRef(0);
   const synthTickRef = useRef<number | null>(null);
+  const rafClockRef = useRef<number | null>(null);
   const chordStepRef = useRef(0);
   const lastBlowSfxRef = useRef(0);
   const isPlayingRef = useRef(false);
   const isMutedRef = useRef(false);
   const trackIndexRef = useRef(0);
+  const isShuffleRef = useRef(false);
+  const repeatModeRef = useRef<RepeatMode>('all');
+  const userPausedRef = useRef(false);
 
   isPlayingRef.current = isPlaying;
   isMutedRef.current = isMuted;
   trackIndexRef.current = currentTrackIndex;
+  isShuffleRef.current = isShuffle;
+  repeatModeRef.current = repeatMode;
 
   const ensureWebAudio = useCallback((): AudioContext | null => {
     if (typeof window === 'undefined') return null;
@@ -261,7 +274,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       const audio = audioElRef.current;
       audio.muted = isMutedRef.current;
       audio.volume = 0.65;
-      audio.src = track.src;
+      audio.src = encodeURI(track.src);
 
       audio.onloadedmetadata = () => {
         if (audio.duration && Number.isFinite(audio.duration)) {
@@ -270,7 +283,22 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       };
 
       audio.onended = () => {
-        const nextIdx = (trackIndexRef.current + 1) % AUDIO_PLAYLIST.length;
+        if (repeatModeRef.current === 'one') {
+          audio.currentTime = 0;
+          void audio.play();
+          return;
+        }
+        if (repeatModeRef.current === 'off' && trackIndexRef.current === AUDIO_PLAYLIST.length - 1 && !isShuffleRef.current) {
+          setIsPlaying(false);
+          isPlayingRef.current = false;
+          return;
+        }
+        let nextIdx = (trackIndexRef.current + 1) % AUDIO_PLAYLIST.length;
+        if (isShuffleRef.current && AUDIO_PLAYLIST.length > 1) {
+          do {
+            nextIdx = Math.floor(Math.random() * AUDIO_PLAYLIST.length);
+          } while (nextIdx === trackIndexRef.current);
+        }
         loadAndPlayTrack(nextIdx);
       };
 
@@ -294,7 +322,13 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
 
       const playPromise = audio.play();
       if (playPromise) {
-        playPromise.catch(() => {
+        playPromise.catch((err) => {
+          // If blocked by browser autoplay policy, wait cleanly for first gesture instead of falling back to synth
+          if (err && err.name === 'NotAllowedError') {
+            setIsPlaying(false);
+            isPlayingRef.current = false;
+            return;
+          }
           if (isPlayingRef.current) {
             startSynthLoop(safeIndex);
           }
@@ -315,14 +349,26 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     ensureWebAudio();
     playSfx('cassette');
     if (isPlayingRef.current) {
+      userPausedRef.current = true;
       setIsPlaying(false);
       isPlayingRef.current = false;
       audioElRef.current?.pause();
       stopSynthLoop();
     } else {
+      userPausedRef.current = false;
       loadAndPlayTrack(trackIndexRef.current);
     }
   }, [ensureWebAudio, loadAndPlayTrack, playSfx, stopSynthLoop]);
+
+  const toggleShuffle = useCallback(() => {
+    playSfx('click');
+    setIsShuffle((prev) => !prev);
+  }, [playSfx]);
+
+  const cycleRepeat = useCallback(() => {
+    playSfx('click');
+    setRepeatMode((prev) => (prev === 'all' ? 'one' : prev === 'one' ? 'off' : 'all'));
+  }, [playSfx]);
 
   const seekTo = useCallback(
     (seconds: number) => {
@@ -391,15 +437,74 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  // Smooth 60fps currentTime clock for kinetic OLED lyric typing while real MP3 plays
   useEffect(() => {
+    if (!isPlaying || isFallbackSynth) {
+      if (rafClockRef.current !== null) {
+        window.cancelAnimationFrame(rafClockRef.current);
+        rafClockRef.current = null;
+      }
+      return;
+    }
+
+    const tick = () => {
+      const audio = audioElRef.current;
+      if (audio && !audio.paused) {
+        const ct = audio.currentTime || 0;
+        setCurrentTime(ct);
+        if (audio.duration && Number.isFinite(audio.duration)) {
+          setDuration(audio.duration);
+          setProgress((ct / audio.duration) * 100);
+        }
+      }
+      rafClockRef.current = window.requestAnimationFrame(tick);
+    };
+
+    rafClockRef.current = window.requestAnimationFrame(tick);
     return () => {
+      if (rafClockRef.current !== null) {
+        window.cancelAnimationFrame(rafClockRef.current);
+        rafClockRef.current = null;
+      }
+    };
+  }, [isPlaying, isFallbackSynth]);
+
+  // Auto-play playlist starting with "Kita Lewati Berdua" on load, with graceful first-gesture unlock for Safari/Chrome
+  useEffect(() => {
+    loadAndPlayTrack(0);
+
+    const unlockOnGesture = () => {
+      if (!isPlayingRef.current && !userPausedRef.current) {
+        ensureWebAudio();
+        if (audioElRef.current && audioElRef.current.src) {
+          audioElRef.current
+            .play()
+            .then(() => {
+              setIsPlaying(true);
+              isPlayingRef.current = true;
+            })
+            .catch(() => {
+              loadAndPlayTrack(trackIndexRef.current);
+            });
+        } else {
+          loadAndPlayTrack(trackIndexRef.current);
+        }
+      }
+    };
+
+    window.addEventListener('pointerdown', unlockOnGesture, { once: true, capture: true });
+    window.addEventListener('keydown', unlockOnGesture, { once: true, capture: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', unlockOnGesture, { capture: true });
+      window.removeEventListener('keydown', unlockOnGesture, { capture: true });
       stopSynthLoop();
       audioElRef.current?.pause();
       if (webAudioRef.current) {
         void webAudioRef.current.close();
       }
     };
-  }, [stopSynthLoop]);
+  }, [ensureWebAudio, loadAndPlayTrack, stopSynthLoop]);
 
   const currentTrack = AUDIO_PLAYLIST[currentTrackIndex] ?? AUDIO_PLAYLIST[0];
 
@@ -412,11 +517,15 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
         isPlaying,
         isMuted,
         isFallbackSynth,
+        isShuffle,
+        repeatMode,
         progress,
         currentTime,
         duration,
         seekTo,
         togglePlay,
+        toggleShuffle,
+        cycleRepeat,
         startPlayback,
         nextTrack,
         prevTrack,

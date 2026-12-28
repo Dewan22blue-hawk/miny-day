@@ -74,7 +74,7 @@ export default function PythonLetterView() {
       <AsciiStageCanvas
         stage={stage}
         isPlaying={isPlaying}
-        onAdvanceStage={(next) => setStage(next)}
+        onAdvanceStage={setStage}
       />
 
       {/* Bottom Remotion-Style Live Synced Lyric Code Editor */}

@@ -28,23 +28,44 @@ export function AsciiStageCanvas({ stage, isPlaying, onAdvanceStage }: AsciiStag
   const { playSfx } = useAudioPlayer();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [typedCount, setTypedCount] = useState(0);
+  const onAdvanceRef = useRef(onAdvanceStage);
+  onAdvanceRef.current = onAdvanceStage;
 
-  // Typewriter effect in Stage 2
+  // Reset typewriter when entering/leaving Stage 2
   useEffect(() => {
     if (stage !== 2) {
       setTypedCount(0);
-      return;
     }
-    if (!isPlaying) return;
-    if (typedCount >= PYTHON_LOVE_LETTER_TEXT.length) {
-      const t = window.setTimeout(() => onAdvanceStage(3), 2600);
-      return () => window.clearTimeout(t);
-    }
-    const timer = window.setTimeout(() => {
-      setTypedCount((c) => Math.min(PYTHON_LOVE_LETTER_TEXT.length, c + 2));
-    }, 28);
-    return () => window.clearTimeout(timer);
-  }, [stage, isPlaying, typedCount, onAdvanceStage]);
+  }, [stage]);
+
+  // Rock-solid typewriter interval in Stage 2 (immune to 60fps audio clock re-renders)
+  useEffect(() => {
+    if (stage !== 2 || !isPlaying) return;
+    if (typedCount >= PYTHON_LOVE_LETTER_TEXT.length) return;
+
+    const interval = window.setInterval(() => {
+      setTypedCount((c) => {
+        if (c >= PYTHON_LOVE_LETTER_TEXT.length) {
+          window.clearInterval(interval);
+          return c;
+        }
+        return Math.min(PYTHON_LOVE_LETTER_TEXT.length, c + 2);
+      });
+    }, 30);
+
+    return () => window.clearInterval(interval);
+  }, [stage, isPlaying, typedCount >= PYTHON_LOVE_LETTER_TEXT.length]);
+
+  // Auto-advance to Stage 3 once the love letter finishes typing
+  useEffect(() => {
+    if (stage !== 2 || !isPlaying) return;
+    if (typedCount < PYTHON_LOVE_LETTER_TEXT.length) return;
+
+    const t = window.setTimeout(() => {
+      onAdvanceRef.current(3);
+    }, 2600);
+    return () => window.clearTimeout(t);
+  }, [stage, isPlaying, typedCount >= PYTHON_LOVE_LETTER_TEXT.length]);
 
   // Background drifting petals for Stage 1 & 2
   useEffect(() => {

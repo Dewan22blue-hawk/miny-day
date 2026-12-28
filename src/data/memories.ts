@@ -38,34 +38,31 @@ export const CELEBRATION_META = {
 
 export const AUDIO_PLAYLIST: AudioTrack[] = [
   {
-    id: 'semua-aku-dirayakan',
-    title: 'Semua Aku Dirayakan',
-    artist: 'Nadin Amizah',
-    src: '/audio/semua-aku-dirayakan.mp3',
-    note: 'Karena hari ini semua tentang kamu yang layak banget dirayakan.',
+    id: 'kita-lewati-berdua',
+    title: 'Kita Lewati Berdua',
+    artist: 'Overnight',
+    src: '/audio/Kita Lewati Berdua.mp3',
+    note: 'Buat setiap fase hidup, termasuk perjuangan Profesi Ners kamu sekarang.',
     cassetteColor: '#8B1E28',
     fallbackChords: [
-      [261.63, 329.63, 392.0, 493.88],
-      [220.0, 261.63, 329.63, 392.0],
-      [174.61, 220.0, 261.63, 329.63],
+      [246.94, 311.13, 369.99, 493.88],
+      [220.0, 277.18, 329.63, 440.0],
+      [185.0, 220.0, 277.18, 369.99],
       [196.0, 246.94, 293.66, 392.0],
     ],
-    // Tempel lirik .lrc asli lagu ini di sini agar sinkron persis dengan MP3 kamu
-    lyricsLrc: `[00:00.00] [Intro] Semua Aku Dirayakan (untuk Rima Maharani)
-[00:04.50] Hari ini semua tentang kamu, yang lahir 06 Januari 2005
-[00:09.50] Selamat ulang tahun ke-22, sayangku
-[00:14.50] Semua lelah dan langkahmu selama ini layak dirayakan
-[00:19.50] Bangga banget lihat kamu resmi jadi Rima Maharani, S.Kep.
-[00:25.00] Tetap semangat berjuang di Profesi Ners ya
-[00:30.50] Sebentar lagi resmi jadi Ns. Rima Maharani, S.Kep.
-[00:36.00] Dan mulai 06 Januari ini, hari lahirmu juga hari jadi kita
-[00:42.00] Tempel lirik .lrc asli lewat tombol Edit Lirik di editor bawah`,
+    lyricsLrc: `[00:00.00] [Intro] Kita Lewati Berdua
+[00:04.60] Mau stase lagi padat atau hari lagi berat banget
+[00:09.80] Ingat ya, kamu gak pernah jalan sendirian
+[00:15.00] Dari S.Kep. sampai nanti resmi jadi Ns. Rima Maharani, S.Kep.
+[00:20.60] Semua musim baik dan sulit, kita lewati berdua
+[00:26.00] Selamat ulang tahun ke-22 dan anniversary 06 Januari
+[00:32.00] Tempel lirik .lrc asli lewat tombol Edit Lirik di editor bawah`,
   },
   {
     id: 'blue-yung-kai',
     title: 'blue',
     artist: 'yung kai',
-    src: '/audio/blue-yung-kai.mp3',
+    src: '/audio/blue.mp3',
     note: 'Vibes hangat buat nemenin kamu baca surat ini pelan-pelan.',
     cassetteColor: '#263B59',
     fallbackChords: [
@@ -83,25 +80,42 @@ export const AUDIO_PLAYLIST: AudioTrack[] = [
 [00:32.80] Tempel lirik .lrc asli lewat tombol Edit Lirik di editor bawah`,
   },
   {
-    id: 'kita-lewati-berdua',
-    title: 'Kita Lewati Berdua',
-    artist: 'Playlist Denny & Rima',
-    src: '/audio/kita-lewati-berdua.mp3',
-    note: 'Buat setiap fase hidup, termasuk perjuangan Profesi Ners kamu sekarang.',
-    cassetteColor: '#5A3A28',
+    id: 'cinta-terakhir',
+    title: 'Cinta Terakhir',
+    artist: 'Mosca',
+    src: '/audio/Cinta Terakhir.mp3',
+    note: 'Karena di setiap halaman hidupku, aku pengen tetap milih kamu.',
+    cassetteColor: '#5A2A3B',
     fallbackChords: [
-      [246.94, 311.13, 369.99, 493.88],
-      [220.0, 277.18, 329.63, 440.0],
-      [185.0, 220.0, 277.18, 369.99],
+      [261.63, 329.63, 392.0, 493.88],
+      [220.0, 261.63, 329.63, 392.0],
+      [174.61, 220.0, 261.63, 329.63],
       [196.0, 246.94, 293.66, 392.0],
     ],
-    lyricsLrc: `[00:00.00] [Intro] Kita Lewati Berdua
-[00:04.60] Mau stase lagi padat atau hari lagi berat banget
-[00:09.80] Ingat ya, kamu gak pernah jalan sendirian
-[00:15.00] Dari S.Kep. sampai nanti resmi jadi Ns. Rima Maharani, S.Kep.
-[00:20.60] Semua musim baik dan sulit, kita lewati berdua
-[00:26.00] Selamat ulang tahun ke-22 dan anniversary 06 Januari
-[00:32.00] Tempel lirik .lrc asli lewat tombol Edit Lirik di editor bawah`,
+    lyricsLrc: `[00:00.00] [Intro] Cinta Terakhir
+[00:05.00] Terima kasih sudah jadi tempat pulang paling hangat
+[00:10.50] Selamat ulang tahun ke-22, Rima Maharani, S.Kep.
+[00:16.00] Dan selamat merayakan 06 Januari sebagai hari jadi kita
+[00:22.00] Tempel lirik .lrc asli lewat tombol Edit Lirik di editor bawah`,
+  },
+  {
+    id: 'tunggal-eka',
+    title: 'Tunggal Eka',
+    artist: 'La Tasya',
+    src: '/audio/Tunggal Eka.mp3',
+    note: 'Untuk satu-satunya Rima Maharani yang selalu layak dirayakan.',
+    cassetteColor: '#3E4A35',
+    fallbackChords: [
+      [261.63, 329.63, 392.0, 493.88],
+      [220.0, 261.63, 329.63, 392.0],
+      [174.61, 220.0, 261.63, 329.63],
+      [196.0, 246.94, 293.66, 392.0],
+    ],
+    lyricsLrc: `[00:00.00] [Intro] Tunggal Eka
+[00:05.00] Bangga banget atas semua perjuangan kamu sampai di titik ini
+[00:11.00] Semangat lanjut Profesi Ners menuju Ns. Rima Maharani, S.Kep.
+[00:17.50] Aku selalu di sini buat kamu, hari ini dan seterusnya
+[00:23.50] Tempel lirik .lrc asli lewat tombol Edit Lirik di editor bawah`,
   },
 ];
 
