@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import { AUDIO_PLAYLIST } from '../data/memories';
 import type { AudioTrack } from '../types/celebration';
 
-export type SfxKind = 'envelope' | 'click' | 'cassette' | 'shutter' | 'chime';
+export type SfxKind = 'envelope' | 'click' | 'cassette' | 'shutter' | 'chime' | 'pageflip' | 'blow';
 
 interface AudioContextValue {
   playlist: AudioTrack[];
@@ -12,6 +12,9 @@ interface AudioContextValue {
   isMuted: boolean;
   isFallbackSynth: boolean;
   progress: number;
+  currentTime: number;
+  duration: number;
+  seekTo: (seconds: number) => void;
   togglePlay: () => void;
   startPlayback: () => void;
   nextTrack: () => void;
@@ -29,11 +32,16 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const [isMuted, setIsMuted] = useState(false);
   const [isFallbackSynth, setIsFallbackSynth] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(46);
 
   const audioElRef = useRef<HTMLAudioElement | null>(null);
   const webAudioRef = useRef<AudioContext | null>(null);
   const synthTimerRef = useRef<number | null>(null);
+  const synthTimeRef = useRef(0);
+  const synthTickRef = useRef<number | null>(null);
   const chordStepRef = useRef(0);
+  const lastBlowSfxRef = useRef(0);
   const isPlayingRef = useRef(false);
   const isMutedRef = useRef(false);
   const trackIndexRef = useRef(0);
@@ -61,6 +69,10 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     if (synthTimerRef.current !== null) {
       window.clearInterval(synthTimerRef.current);
       synthTimerRef.current = null;
+    }
+    if (synthTickRef.current !== null) {
+      window.clearInterval(synthTickRef.current);
+      synthTickRef.current = null;
     }
   }, []);
 
@@ -94,8 +106,10 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     (trackIdx: number) => {
       stopSynthLoop();
       const track = AUDIO_PLAYLIST[trackIdx] ?? AUDIO_PLAYLIST[0];
+      const loopDuration = 46;
       setIsFallbackSynth(true);
-      chordStepRef.current = 0;
+      setDuration(loopDuration);
+      chordStepRef.current = Math.floor(synthTimeRef.current / 2.3);
 
       const trigger = () => {
         if (!isPlayingRef.current) return;
@@ -103,11 +117,18 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
         const chord = chords[chordStepRef.current % chords.length];
         playSynthChord(chord);
         chordStepRef.current += 1;
-        setProgress(((chordStepRef.current % 16) / 16) * 100);
       };
 
       trigger();
       synthTimerRef.current = window.setInterval(trigger, 2300);
+
+      // Smooth ~15Hz clock for Remotion-style live lyric typing in fallback mode
+      synthTickRef.current = window.setInterval(() => {
+        if (!isPlayingRef.current) return;
+        synthTimeRef.current = (synthTimeRef.current + 0.066) % loopDuration;
+        setCurrentTime(synthTimeRef.current);
+        setProgress((synthTimeRef.current / loopDuration) * 100);
+      }, 66);
     },
     [playSynthChord, stopSynthLoop],
   );
@@ -119,6 +140,60 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       if (!ctx) return;
 
       const now = ctx.currentTime;
+      if (kind === 'blow') {
+        const nowMs = performance.now();
+        if (nowMs - lastBlowSfxRef.current < 160) return;
+        lastBlowSfxRef.current = nowMs;
+
+        const bufferSize = Math.floor(ctx.sampleRate * 0.22);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          const env = Math.sin((i / bufferSize) * Math.PI);
+          data[i] = (Math.random() * 2 - 1) * env * 0.28;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(520, now);
+        filter.frequency.exponentialRampToValueAtTime(280, now + 0.2);
+        filter.Q.value = 0.85;
+        const bGain = ctx.createGain();
+        bGain.gain.setValueAtTime(0.065, now);
+        bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        noise.connect(filter);
+        filter.connect(bGain);
+        bGain.connect(ctx.destination);
+        noise.start(now);
+        return;
+      }
+
+      if (kind === 'pageflip') {
+        const bufferSize = Math.floor(ctx.sampleRate * 0.16);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          const env = Math.sin((i / bufferSize) * Math.PI);
+          data[i] = (Math.random() * 2 - 1) * env * 0.35;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400, now);
+        filter.frequency.exponentialRampToValueAtTime(620, now + 0.15);
+        filter.Q.value = 1.2;
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.08, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(ctx.destination);
+        noise.start(now);
+        return;
+      }
+
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.connect(gain);
@@ -174,6 +249,8 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       const track = AUDIO_PLAYLIST[safeIndex];
       setCurrentTrackIndex(safeIndex);
       setProgress(0);
+      setCurrentTime(0);
+      synthTimeRef.current = 0;
       stopSynthLoop();
 
       if (!audioElRef.current) {
@@ -186,13 +263,21 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       audio.volume = 0.65;
       audio.src = track.src;
 
+      audio.onloadedmetadata = () => {
+        if (audio.duration && Number.isFinite(audio.duration)) {
+          setDuration(audio.duration);
+        }
+      };
+
       audio.onended = () => {
         const nextIdx = (trackIndexRef.current + 1) % AUDIO_PLAYLIST.length;
         loadAndPlayTrack(nextIdx);
       };
 
       audio.ontimeupdate = () => {
+        setCurrentTime(audio.currentTime || 0);
         if (audio.duration && Number.isFinite(audio.duration)) {
+          setDuration(audio.duration);
           setProgress((audio.currentTime / audio.duration) * 100);
         }
       };
@@ -239,6 +324,25 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     }
   }, [ensureWebAudio, loadAndPlayTrack, playSfx, stopSynthLoop]);
 
+  const seekTo = useCallback(
+    (seconds: number) => {
+      const clamped = Math.max(0, Math.min(duration || 46, seconds));
+      setCurrentTime(clamped);
+      synthTimeRef.current = clamped;
+      if (duration > 0) {
+        setProgress((clamped / duration) * 100);
+      }
+      if (!isFallbackSynth && audioElRef.current) {
+        try {
+          audioElRef.current.currentTime = clamped;
+        } catch {
+          // Ignore seek errors before metadata is ready
+        }
+      }
+    },
+    [duration, isFallbackSynth],
+  );
+
   const nextTrack = useCallback(() => {
     ensureWebAudio();
     playSfx('cassette');
@@ -248,6 +352,8 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     } else {
       setCurrentTrackIndex(nextIdx);
       setProgress(0);
+      setCurrentTime(0);
+      synthTimeRef.current = 0;
     }
   }, [ensureWebAudio, loadAndPlayTrack, playSfx]);
 
@@ -260,6 +366,8 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     } else {
       setCurrentTrackIndex(prevIdx);
       setProgress(0);
+      setCurrentTime(0);
+      synthTimeRef.current = 0;
     }
   }, [ensureWebAudio, loadAndPlayTrack, playSfx]);
 
@@ -305,6 +413,9 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
         isMuted,
         isFallbackSynth,
         progress,
+        currentTime,
+        duration,
+        seekTo,
         togglePlay,
         startPlayback,
         nextTrack,

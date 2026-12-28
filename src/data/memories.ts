@@ -1,4 +1,10 @@
-import type { AudioTrack, MemoryChapter, MemoryItem, ScrapbookLetter } from '../types/celebration';
+import type {
+  AudioTrack,
+  FlipbookSpread,
+  MemoryChapter,
+  MemoryItem,
+  ScrapbookLetter,
+} from '../types/celebration';
 
 /**
  * ============================================================================
@@ -44,6 +50,16 @@ export const AUDIO_PLAYLIST: AudioTrack[] = [
       [174.61, 220.0, 261.63, 329.63],
       [196.0, 246.94, 293.66, 392.0],
     ],
+    // Tempel lirik .lrc asli lagu ini di sini agar sinkron persis dengan MP3 kamu
+    lyricsLrc: `[00:00.00] [Intro] Semua Aku Dirayakan (untuk Rima Maharani)
+[00:04.50] Hari ini semua tentang kamu, yang lahir 06 Januari 2005
+[00:09.50] Selamat ulang tahun ke-22, sayangku
+[00:14.50] Semua lelah dan langkahmu selama ini layak dirayakan
+[00:19.50] Bangga banget lihat kamu resmi jadi Rima Maharani, S.Kep.
+[00:25.00] Tetap semangat berjuang di Profesi Ners ya
+[00:30.50] Sebentar lagi resmi jadi Ns. Rima Maharani, S.Kep.
+[00:36.00] Dan mulai 06 Januari ini, hari lahirmu juga hari jadi kita
+[00:42.00] Tempel lirik .lrc asli lewat tombol Edit Lirik di editor bawah`,
   },
   {
     id: 'blue-yung-kai',
@@ -58,6 +74,13 @@ export const AUDIO_PLAYLIST: AudioTrack[] = [
       [196.0, 246.94, 293.66, 369.99],
       [220.0, 277.18, 329.63, 440.0],
     ],
+    lyricsLrc: `[00:00.00] [Intro] blue (Playlist Denny & Rima)
+[00:04.80] Duduk sebentar, baca surat ini pelan-pelan ya
+[00:09.80] Kalau dunia lagi ramai, aku selalu ada di sisi kamu
+[00:15.20] Putar mawar 3D ini dan zoom dekat ke huruf iloveyourima
+[00:21.00] Terus lanjut usap-usap api lilin 22 biar bisa make a wish
+[00:26.80] Happy 22nd Birthday & Happy Anniversary, Rima Maharani
+[00:32.80] Tempel lirik .lrc asli lewat tombol Edit Lirik di editor bawah`,
   },
   {
     id: 'kita-lewati-berdua',
@@ -72,6 +95,13 @@ export const AUDIO_PLAYLIST: AudioTrack[] = [
       [185.0, 220.0, 277.18, 369.99],
       [196.0, 246.94, 293.66, 392.0],
     ],
+    lyricsLrc: `[00:00.00] [Intro] Kita Lewati Berdua
+[00:04.60] Mau stase lagi padat atau hari lagi berat banget
+[00:09.80] Ingat ya, kamu gak pernah jalan sendirian
+[00:15.00] Dari S.Kep. sampai nanti resmi jadi Ns. Rima Maharani, S.Kep.
+[00:20.60] Semua musim baik dan sulit, kita lewati berdua
+[00:26.00] Selamat ulang tahun ke-22 dan anniversary 06 Januari
+[00:32.00] Tempel lirik .lrc asli lewat tombol Edit Lirik di editor bawah`,
   },
 ];
 
@@ -286,6 +316,165 @@ export const DENNY_MUSEUM_LINES: string[] = [
   'Kamu ingat foto yang di sebelah sini gak?',
   'Bangga banget sama kamu, Rima Maharani, S.Kep.',
   'Coba jalan ke tengah deh, ada kue 22 dan toga buat kamu.',
+];
+
+/**
+ * ============================================================================
+ * HALAMAN 3D FLIPBOOK MEMORI & UCAPAN UNTUK RIMA MAHARANI
+ * ----------------------------------------------------------------------------
+ * Tambah atau edit halaman buku flipbook 3D langsung di array ini.
+ * `primaryMemoryId` & `secondaryMemoryId` mengambil foto dari array `MEMORIES`.
+ * ============================================================================
+ */
+export const FLIPBOOK_SPREADS: FlipbookSpread[] = [
+  {
+    id: 'page-01',
+    pageNumber: 1,
+    chapter: 'birthday',
+    chapterTag: 'Chapter 01: 22nd Birthday',
+    dateBadge: '06 Januari 2005',
+    subtitle: 'Turning 22!',
+    heading: 'Selamat Ulang Tahun ke-22, Rima Maharani',
+    paragraphs: [
+      'Happy 22nd birthday, my favorite person. Rasanya selalu bersyukur setiap kali ingat dunia dikasih seseorang sehangat dan sebaik kamu di tanggal 06 Januari 2005.',
+      'Di umur 22 ini, aku cuma pengen kamu tahu kalau semua hal kecil yang kamu lakuin, cara kamu ketawa, sampai cara kamu peduli ke orang lain itu selalu bikin hari-hari aku jauh lebih hidup.',
+    ],
+    signature: 'Selalu sayang kamu, Denny',
+    primaryMemoryId: 'mem-01',
+    polaroidCaption: 'I love you!',
+    polaroidDate: '06.01',
+    motif: 'cupcake',
+  },
+  {
+    id: 'page-02',
+    pageNumber: 2,
+    chapter: 'birthday',
+    chapterTag: 'Chapter 01: Wishes for 22',
+    dateBadge: 'Make a Wish',
+    subtitle: 'Doa Terbaik Aku',
+    heading: 'Semoga Semua Mimpi Kamu Pelan-Pelan Terwujud',
+    paragraphs: [
+      'Di usia 22 ini, semoga langkah kamu selalu dimudahkan, hati kamu selalu tenang, dan kamu dikelilingi orang-orang yang tulus sayang sama kamu.',
+      'Kalau suatu hari kamu lagi capek atau ngerasa ragu sama diri sendiri, buka lagi halaman ini ya. Kamu itu jauh lebih kuat dan hebat dari yang kamu kira.',
+    ],
+    signature: 'Doa terbaik selalu buat kamu, Denny',
+    primaryMemoryId: 'mem-02',
+    secondaryMemoryId: 'mem-03',
+    polaroidCaption: 'Happy 22nd!',
+    polaroidDate: '06.01',
+    motif: 'cupcake',
+  },
+  {
+    id: 'page-03',
+    pageNumber: 3,
+    chapter: 'graduation',
+    chapterTag: 'Chapter 02: Wisuda S1 Keperawatan',
+    dateBadge: 'Rima Maharani, S.Kep.',
+    subtitle: 'So Proud of You!',
+    heading: 'Selamat Wisuda, Rima Maharani, S.Kep.',
+    paragraphs: [
+      'Aku saksi sendiri gimana perjuangan kamu dari awal kuliah, ngejar revisi skripsi, sampai akhirnya resmi menyandang gelar S.Kep. dengan penuh bangga.',
+      'Terima kasih sudah gak pernah menyerah di hari-hari yang berat. Lihat senyum kamu waktu pakai toga itu beneran jadi salah satu momen paling berharga buat aku.',
+    ],
+    signature: 'Bangga banget sama kamu, Denny',
+    primaryMemoryId: 'mem-05',
+    secondaryMemoryId: 'mem-06',
+    polaroidCaption: 'My S.Kep.!',
+    polaroidDate: 'Graduation',
+    motif: 'grad',
+  },
+  {
+    id: 'page-04',
+    pageNumber: 4,
+    chapter: 'graduation',
+    chapterTag: 'Chapter 02: Road to Profesi Ners',
+    dateBadge: 'Calon Ns. Rima, S.Kep.',
+    subtitle: 'Semangat Stase Ners!',
+    heading: 'Selangkah Lagi Menuju Ns. Rima Maharani, S.Kep.',
+    paragraphs: [
+      'Sekarang kamu lagi lanjut berjuang di Profesi Ners. Aku tahu jadwal stase dan jaga praktik itu gak gampang dan sering bikin lelah.',
+      'Jangan lupa makan tepat waktu dan istirahat ya, sayang. Kapan pun kamu butuh tempat cerita atau sekadar pengen dipeluk setelah hari yang panjang, aku selalu ada di sini buat kamu.',
+    ],
+    signature: 'Support system #1 kamu, Denny',
+    primaryMemoryId: 'mem-07',
+    secondaryMemoryId: 'mem-08',
+    polaroidCaption: 'Future Ners!',
+    polaroidDate: 'Profesi Ners',
+    motif: 'grad',
+  },
+  {
+    id: 'page-05',
+    pageNumber: 5,
+    chapter: 'anniversary',
+    chapterTag: 'Chapter 03: Our Official Anniversary',
+    dateBadge: '06 Januari',
+    subtitle: 'Birthday + Anniversary',
+    heading: '06 Januari Resmi Jadi Hari Kita Berdua',
+    paragraphs: [
+      'Karena dulu kita belum punya satu tanggal pasti buat anniversary, mulai hari ini aku menetapkan 06 Januari sebagai tanggal resmi hari jadi Denny & Rima.',
+      'Biar setiap kali tanggal 06 Januari datang, kita gak cuma ngerayain hari lahir kamu, tapi juga ngerayain perjalanan kita yang terus tumbuh bareng.',
+    ],
+    signature: 'Happy Anniversary, sayang',
+    primaryMemoryId: 'mem-09',
+    polaroidCaption: 'Our Date: 06.01',
+    polaroidDate: 'Anniversary',
+    motif: 'heart',
+  },
+  {
+    id: 'page-06',
+    pageNumber: 6,
+    chapter: 'anniversary',
+    chapterTag: 'Chapter 03: Little Moments',
+    dateBadge: 'Kita Lewati Berdua',
+    subtitle: 'Simple & Warm',
+    heading: 'Hal-Hal Sederhana yang Paling Aku Kangenin',
+    paragraphs: [
+      'Dari duduk santai sambil ngopi sore, cerita hal random, sampai jalan bareng tanpa tujuan jelas, semuanya selalu terasa spesial asal bareng kamu.',
+      'Terima kasih ya sudah jadi rumah paling hangat buat aku pulang di tengah sibuknya hari-hari kita.',
+    ],
+    signature: 'Always grateful for you, Denny',
+    primaryMemoryId: 'mem-04',
+    secondaryMemoryId: 'mem-10',
+    polaroidCaption: 'Best company',
+    polaroidDate: 'Us',
+    motif: 'heart',
+  },
+  {
+    id: 'page-07',
+    pageNumber: 7,
+    chapter: 'anniversary',
+    chapterTag: 'Chapter 03: Our Silly Side',
+    dateBadge: 'Favorite Memories',
+    subtitle: 'Never Change',
+    heading: 'Terima Kasih Sudah Jadi Diri Kamu yang Sekarang',
+    paragraphs: [
+      'Bareng kamu, aku gak pernah perlu jaim atau pura-pura jadi orang lain. Gaya foto random kita dan ketawa receh kita itu favorit aku selamanya.',
+      'Tetap jadi Rima Maharani yang ceria, lembut, dan penuh kasih sayang seperti yang selalu aku kenal ya.',
+    ],
+    signature: 'Your partner in crime, Denny',
+    primaryMemoryId: 'mem-11',
+    polaroidCaption: 'Silly & happy',
+    polaroidDate: 'Denny & Rima',
+    motif: 'heart',
+  },
+  {
+    id: 'page-08',
+    pageNumber: 8,
+    chapter: 'anniversary',
+    chapterTag: 'Final Page: Forever Chapter',
+    dateBadge: 'Denny & Rima',
+    subtitle: 'To Many More Years',
+    heading: 'Untuk Semua Halaman yang Akan Kita Tulis Bareng',
+    paragraphs: [
+      'Buku kenangan ini baru berisi sebagian kecil dari cerita kita. Masih banyak banget mimpi, kota, dan pencapaian yang mau aku lewatin sama kamu.',
+      'Selamat ulang tahun ke-22, selamat atas gelar S.Kep., semangat Profesi Ners, dan Happy Anniversary, Rima Maharani kesayanganku. Love you endlessly.',
+    ],
+    signature: 'Yours forever, Denny',
+    primaryMemoryId: 'mem-12',
+    polaroidCaption: 'Forever us!',
+    polaroidDate: '06.01',
+    motif: 'heart',
+  },
 ];
 
 /**

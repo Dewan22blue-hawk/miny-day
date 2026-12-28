@@ -1,6 +1,6 @@
 export interface PythonCodeLine {
   lineNo: number;
-  stage: 1 | 2 | 3;
+  stage: 1 | 2 | 3 | 4;
   code: string;
 }
 
@@ -9,7 +9,7 @@ export const PYTHON_LOVE_LETTER_TEXT =
 
 export const PYTHON_CODE_LINES: PythonCodeLine[] = [
   { lineNo: 1, stage: 1, code: '# coded a love letter in Python for Rima Maharani, S.Kep.' },
-  { lineNo: 2, stage: 1, code: 'from heart import Seal, PaperNote, AsciiRose' },
+  { lineNo: 2, stage: 1, code: 'from heart import Seal, PaperNote, Rose3D, BirthdayCake' },
   { lineNo: 3, stage: 1, code: '' },
   { lineNo: 4, stage: 1, code: 'def love_letter_for_rima():' },
   { lineNo: 5, stage: 1, code: '    recipient = "Rima Maharani, S.Kep."' },
@@ -26,13 +26,17 @@ export const PYTHON_CODE_LINES: PythonCodeLine[] = [
   { lineNo: 16, stage: 2, code: '    note.cheer(f"Semangat Profesi Ners menuju {future_title}!")' },
   { lineNo: 17, stage: 2, code: '    note.sign("Selalu sayang kamu, Denny", date=special_date)' },
   { lineNo: 18, stage: 3, code: '' },
-  { lineNo: 19, stage: 3, code: '    # Stage 3: Morph letters into blooming ASCII rose' },
-  { lineNo: 20, stage: 3, code: '    particles = note.dissolve_to_glyphs("iloveyourima")' },
-  { lineNo: 21, stage: 3, code: '    rose = AsciiRose.bloom_from(particles, color="crimson")' },
-  { lineNo: 22, stage: 3, code: '    rose.grow_stem_and_leaves(color="emerald")' },
-  { lineNo: 23, stage: 3, code: '    return rose.keep_forever(for_whom=recipient)' },
-  { lineNo: 24, stage: 3, code: '' },
-  { lineNo: 25, stage: 3, code: 'love_letter_for_rima()' },
+  { lineNo: 19, stage: 3, code: '    # Stage 3: Single-stem 3D Micro-ASCII Rose (Zoom + Orbit 360)' },
+  { lineNo: 20, stage: 3, code: '    rose = Rose3D.sculpt(glyphs="iloveyourima", theme="crimson")' },
+  { lineNo: 21, stage: 3, code: '    rose.add_calyx_stem_and_leaves(color="emerald")' },
+  { lineNo: 22, stage: 3, code: '    rose.enable_pinch_zoom(min_dist=1.05, max_dist=6.2)' },
+  { lineNo: 23, stage: 4, code: '' },
+  { lineNo: 24, stage: 4, code: '    # Stage 4: Interactive ASCII Birthday Cake 22 (rub to blow)' },
+  { lineNo: 25, stage: 4, code: '    cake = BirthdayCake.ascii(age=birthday_age, for_whom=recipient)' },
+  { lineNo: 26, stage: 4, code: '    cake.on_rub_candles(emit_wind=True, blow_out=True)' },
+  { lineNo: 27, stage: 4, code: '    return cake.make_a_wish("Yours forever, Denny")' },
+  { lineNo: 28, stage: 4, code: '' },
+  { lineNo: 29, stage: 4, code: 'love_letter_for_rima()' },
 ];
 
 export const ASCII_ENVELOPE_SEALED = [
