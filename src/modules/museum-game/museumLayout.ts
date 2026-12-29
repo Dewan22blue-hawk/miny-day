@@ -136,7 +136,7 @@ export function buildMuseumExhibits(collectionId: MuseumCollectionId): MuseumExh
         {
           ...p,
           title: `Denny & Rima #${String(i + 1).padStart(2, '0')}`,
-          story: 'Potret asli kebersamaan Denny & Rima yang dipajang khusus di Museum Galeri Demany.',
+          story: 'Potret asli kebersamaan Denny & Rima yang dipajang khusus di Museum Galeri Denara.',
         },
         'anniversary',
         i,
@@ -223,5 +223,5 @@ export function getWingName(x: number, z: number): string {
   if (x > 4.2) return 'Sayap Anniversary 06 Jan';
   if (z < -3.2) return 'Sayap Wisuda S.Kep. & Ners';
   if (z > 3.6) return 'Galeri Denny & Rima';
-  return 'Atrium Utama DEMANY';
+  return 'Atrium Utama DENARA';
 }

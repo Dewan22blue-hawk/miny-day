@@ -77,16 +77,23 @@ export function RecapAlbumModal({ open, onClose }: RecapAlbumModalProps) {
   return (
     <AnimatePresence>
       {open && active && (
-        <div
+        <motion.div
           role="dialog"
           aria-modal="true"
           aria-label="Recap Album Terbaik Denny dan Rima"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-0 sm:p-5"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          onClick={onClose}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-0 sm:p-5"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.18 }}
+            onClick={(e) => e.stopPropagation()}
             className="relative flex h-[100dvh] w-full max-w-lg flex-col overflow-hidden bg-[#0A080A] text-paper sm:h-[88dvh] sm:rounded-3xl sm:border sm:border-white/15 shadow-2xl"
           >
             {/* Top Story Segmented Progress Bars */}
@@ -222,7 +229,7 @@ export function RecapAlbumModal({ open, onClose }: RecapAlbumModalProps) {
               </div>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       )}
     </AnimatePresence>
   );

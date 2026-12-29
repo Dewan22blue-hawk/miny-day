@@ -90,10 +90,14 @@ export function MuseumCakeModal({
   return (
     <AnimatePresence>
       {open && (
-        <div
+        <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label="Kue Ulang Tahun ke-22 di Museum Galeri Demany"
+          aria-label="Kue Ulang Tahun ke-22 di Museum Galeri Denara"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           onClick={onClose}
         >
@@ -117,7 +121,7 @@ export function MuseumCakeModal({
             <div className="pr-10">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-crimson/10 px-3 py-1 font-mono text-[11px] font-bold uppercase text-crimson">
                 <Cake className="h-3.5 w-3.5" aria-hidden="true" />
-                Pedestal Atrium DEMANY
+                Pedestal Atrium DENARA
               </span>
               <h3 className="mt-2 font-serif text-xl font-bold leading-snug text-ink sm:text-2xl">
                 {stageTitle}
@@ -270,7 +274,7 @@ export function MuseumCakeModal({
               )}
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       )}
     </AnimatePresence>
   );

@@ -92,7 +92,7 @@ export function FilmstripRoll({ onOpenPhoto, onOpenRecap }: FilmstripRollProps) 
             >
               <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] text-gold-light/85">
                 <span>{String(idx + 1).padStart(2, '0')}A</span>
-                <span>DEMANY 400</span>
+                <span>DENARA 400</span>
               </div>
               <div className="aspect-[4/3] w-full overflow-hidden rounded bg-paper-aged">
                 <MemoryImage

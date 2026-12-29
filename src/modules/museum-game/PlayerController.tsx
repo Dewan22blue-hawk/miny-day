@@ -44,7 +44,7 @@ export function PlayerController({
   const pitchRef = useRef(0.32);
   const lastNearbyIdRef = useRef<string | null>(null);
   const lastNearCakeRef = useRef<boolean>(false);
-  const lastWingRef = useRef<string>('Atrium Utama DEMANY');
+  const lastWingRef = useRef<string>('Atrium Utama DENARA');
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

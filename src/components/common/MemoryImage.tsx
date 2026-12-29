@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createKeepsakePlaceholder } from '../../data/memories';
 import type { MemoryItem } from '../../types/celebration';
 
@@ -8,31 +8,29 @@ interface MemoryImageProps {
   loading?: 'eager' | 'lazy';
 }
 
-export function MemoryImage({ item, className = '', loading = 'lazy' }: MemoryImageProps) {
+export function MemoryImage({ item, className = '', loading = 'eager' }: MemoryImageProps) {
   const fallbackSrc = useMemo(() => createKeepsakePlaceholder(item), [item]);
   const encodedUrl = useMemo(() => encodeURI(item.photoUrl), [item.photoUrl]);
   const [src, setSrc] = useState(encodedUrl);
-  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
     setSrc(encodedUrl);
-    setLoaded(false);
   }, [encodedUrl]);
 
   return (
     <img
+      ref={imgRef}
       src={src}
       alt={`${item.title} (${item.date})`}
       loading={loading}
       decoding="async"
-      onLoad={() => setLoaded(true)}
       onError={() => {
         if (src !== fallbackSrc) {
           setSrc(fallbackSrc);
         }
-        setLoaded(true);
       }}
-      className={`transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'} ${className}`}
+      className={className}
     />
   );
 }

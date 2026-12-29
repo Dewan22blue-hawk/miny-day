@@ -35,16 +35,22 @@ export function ExhibitModal({ exhibits, exhibit, onClose, onSelect }: ExhibitMo
   return (
     <AnimatePresence>
       {exhibit && (
-        <div
+        <motion.div
           role="dialog"
           aria-modal="true"
           aria-label={`Plakat museum: ${exhibit.memory.title}`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          onClick={onClose}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4"
         >
           <motion.div
             initial={{ opacity: 0, y: 18, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
+            onClick={(e) => e.stopPropagation()}
             className="relative flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border-2 border-museum-brass bg-paper text-ink shadow-2xl md:flex-row"
           >
             <button
@@ -100,7 +106,7 @@ export function ExhibitModal({ exhibits, exhibit, onClose, onSelect }: ExhibitMo
               </div>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       )}
     </AnimatePresence>
   );

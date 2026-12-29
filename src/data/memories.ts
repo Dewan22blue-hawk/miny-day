@@ -23,7 +23,7 @@ import type {
 
 export const CELEBRATION_META = {
   coupleName: 'Denny & Rima',
-  museumName: 'Museum Galeri Demany',
+  museumName: 'Museum Galeri Denara',
   recipientShort: 'Rima',
   recipientFullName: 'Rima Maharani',
   currentTitle: 'Rima Maharani, S.Kep.',
@@ -160,7 +160,7 @@ export const SCRAPBOOK_LETTERS: Record<'birthday' | 'graduation' | 'anniversary'
     dateLabel: 'Denny & Rima',
     paragraphs: [
       'Semoga web kecil ini bisa jadi tempat pulang digital kita kapan pun kamu lagi kangen, lagi capek habis jaga stase Ners, atau sekadar pengen senyum sendiri.',
-      'Putar kaset playlist kamu di bawah, terus jangan lupa mampir jalan-jalan ke Museum Galeri Demany ya.',
+      'Putar kaset playlist kamu di bawah, terus jangan lupa mampir jalan-jalan ke Museum Galeri Denara ya.',
     ],
     signature: 'Love you endlessly, Denny',
   },
@@ -321,7 +321,36 @@ export const MEMORIES: MemoryItem[] = [
     museumSlot: 3,
     accentTone: '#8A621B',
   },
+  {
+    id: 'mem-13',
+    title: 'Bismillah Pelaminan 2029/2030',
+    date: 'Target 2029 / 2030',
+    chapter: 'anniversary',
+    story: 'Foto background biru kemeja putih ini jadi doa dan niat serius aku: semoga di tahun 2029 atau 2030 nanti aku segera dimudahkan untuk menghalalkan kamu, Rima Maharani kesayanganku.',
+    photoUrl: '/photos-web/bismillah-pelaminan/denny-rima.jpg',
+    aspectRatio: '4/3',
+    featured: true,
+    museumWing: 'anniversary',
+    museumSlot: 4,
+    accentTone: '#183C8C',
+  },
 ];
+
+export const PELAMINAN_VISION = {
+  targetYear: '2029 / 2030',
+  badge: 'Bismillah Menuju Halal',
+  heading: 'Cita-Cita & Doa untuk Tahun 2029/2030',
+  subheading: 'Background Biru, Kemeja Putih, dan Satu Niat yang Serius',
+  dennyPhotoUrl: '/photos-web/bismillah-pelaminan/denny.jpg',
+  rimaPhotoUrl: '/photos-web/bismillah-pelaminan/rima.jpg',
+  togetherPhotoUrl: '/photos-web/bismillah-pelaminan/denny-rima.jpg',
+  dennyLabel: 'Denny',
+  rimaLabel: 'Rima Maharani, S.Kep.',
+  togetherLabel: 'Denny & Rima Maharani',
+  message:
+    'Foto background biru kemeja putih ini aku simpan sebagai pengingat tujuan terbesar kita. Semoga setelah langkah Profesi Ners kamu lancar dan semua persiapan kita dimudahkan, di tahun 2029 atau 2030 nanti aku segera bisa menghalalkan kamu, Rima Maharani kesayanganku.',
+  dua: 'Aamiin ya Rabbal Alamin. Bismillah pelaminan 2029/2030.',
+};
 
 export const DENNY_MUSEUM_LINES: string[] = [
   'Happy 22nd birthday, sayang!',

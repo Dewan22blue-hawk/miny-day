@@ -4,6 +4,7 @@ import { EnvelopeHero } from './EnvelopeHero';
 import { SpiralNotebookSpread } from './SpiralNotebookSpread';
 import { EnvelopeLetterSpreads } from './EnvelopeLetterSpreads';
 import { FilmstripRoll } from './FilmstripRoll';
+import { PelaminanVisionSection } from './PelaminanVisionSection';
 import { PostageClosingCard } from './PostageClosingCard';
 import { RimaGlowUpTransition } from '../../components/gallery/RimaGlowUpTransition';
 import { RecapAlbumModal } from '../../components/gallery/RecapAlbumModal';
@@ -28,7 +29,7 @@ export default function ScrapbookView({
   };
 
   return (
-    <div className="crimson-linen min-h-[100dvh] w-full text-paper">
+    <div className="crimson-linen min-h-[100dvh] w-full overflow-x-clip text-paper">
       <EnvelopeHero
         opened={envelopeOpened}
         onOpen={() => setEnvelopeOpened(true)}
@@ -48,6 +49,7 @@ export default function ScrapbookView({
             onOpenPhoto={onOpenPhoto}
             onOpenRecap={() => setRecapOpen(true)}
           />
+          <PelaminanVisionSection onOpenPhoto={onOpenPhoto} />
           <PostageClosingCard
             onEnterMuseum={onEnterMuseum}
             onOpenPlaylist={onOpenPlaylist}

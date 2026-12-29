@@ -40,7 +40,7 @@ export function VirtualJoystick({ joystickRef }: VirtualJoystickProps) {
     <div
       ref={baseRef}
       role="application"
-      aria-label="Joystick virtual untuk berjalan di Museum Galeri Demany"
+      aria-label="Joystick virtual untuk berjalan di Museum Galeri Denara"
       onPointerDown={(e) => {
         e.stopPropagation();
         activePointerId.current = e.pointerId;

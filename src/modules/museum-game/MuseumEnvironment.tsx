@@ -408,7 +408,7 @@ export function MuseumEnvironment({
 }) {
   const floorTexture = useMemo(() => createMarbleFloorTexture(), []);
   const northSign = useMemo(
-    () => createSignTexture('DEMANY', 'Museum Galeri Denny & Rima  /  06 Januari'),
+    () => createSignTexture('DENARA', 'Museum Galeri Denny & Rima  /  06 Januari'),
     [],
   );
   const southSign = useMemo(

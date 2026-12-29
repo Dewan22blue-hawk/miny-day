@@ -107,12 +107,12 @@ export function MuseumHud({
             ref={radarCanvasRef}
             width={76}
             height={60}
-            aria-label="Peta mini Museum Galeri Demany"
+            aria-label="Peta mini Museum Galeri Denara"
             className="hidden sm:block rounded-lg border border-museum-ink/15"
           />
           <div className="px-1.5">
             <p className="font-mono text-[10px] font-bold uppercase text-crimson">
-              Museum Galeri Demany
+              Museum Galeri Denara
             </p>
             <p className="font-serif text-base sm:text-lg font-bold leading-tight text-museum-ink">
               {wingName}
@@ -162,7 +162,7 @@ export function MuseumHud({
           <button
             type="button"
             onClick={onExit}
-            aria-label="Keluar dari Museum Galeri Demany"
+            aria-label="Keluar dari Museum Galeri Denara"
             className="flex min-h-[44px] items-center gap-1.5 rounded-xl bg-museum-ink px-3.5 py-2 text-xs font-semibold text-paper shadow-sm hover:bg-ink"
           >
             <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -204,7 +204,7 @@ export function MuseumHud({
                       : 'Kue Ulang Tahun 22'}
                 </span>
                 <span className="block max-w-[160px] truncate text-[11px] text-paper/85">
-                  Pedestal Atrium DEMANY
+                  Pedestal Atrium DENARA
                 </span>
               </div>
             </button>

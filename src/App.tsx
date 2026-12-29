@@ -57,7 +57,7 @@ function CelebrationShell() {
   const isMuseum = activeModule === 'museum';
 
   return (
-    <div className="relative min-h-[100dvh] w-full">
+    <div className="relative min-h-[100dvh] w-full overflow-x-clip">
       {!isMuseum && (
         <CassetteMiniPlayer
           activeModule={activeModule}
@@ -127,7 +127,7 @@ function CelebrationShell() {
             <Suspense
               fallback={
                 <ModuleLoader
-                  title="Membuka Pintu Museum Galeri Demany"
+                  title="Membuka Pintu Museum Galeri Denara"
                   subtitle="Menyiapkan aula kenangan 3D untuk Rima dan Denny..."
                 />
               }

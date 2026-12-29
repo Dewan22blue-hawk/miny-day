@@ -21,7 +21,7 @@ export function PostageClosingCard({
 
   return (
     <section
-      aria-label="Kartu penutup perangko, kaset musik, dan pintu masuk Museum Galeri Demany"
+      aria-label="Kartu penutup perangko, kaset musik, dan pintu masuk Museum Galeri Denara"
       className="mx-auto w-full max-w-5xl space-y-8 px-4 pt-8 pb-dock-safe sm:px-6 sm:pt-12"
     >
       {/* Scalloped Postage Stamp Card */}
@@ -158,7 +158,7 @@ export function PostageClosingCard({
         </div>
       </div>
 
-      {/* Prominent Portal Card to Museum Galeri Demany (Module 4) */}
+      {/* Prominent Portal Card to Museum Galeri Denara (Module 4) */}
       <div className="rounded-3xl border border-gold-light/45 bg-crimson-deep p-6 sm:p-8 text-paper shadow-paper">
         <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
           <div className="max-w-xl">
@@ -178,7 +178,7 @@ export function PostageClosingCard({
             className="inline-flex min-h-[48px] shrink-0 items-center gap-2.5 rounded-2xl bg-gold-light px-6 py-3.5 text-sm font-bold text-ink shadow-md transition-opacity active:opacity-85"
           >
             <Landmark className="h-5 w-5" aria-hidden="true" />
-            <span>Masuk ke Museum Galeri Demany</span>
+            <span>Masuk ke Museum Galeri Denara</span>
           </button>
         </div>
       </div>

@@ -75,17 +75,23 @@ export function PhotoLightbox({ items, activeIndex, onClose, onNavigate }: Photo
   return (
     <AnimatePresence>
       {isOpen && current && activeIndex !== null && (
-        <div
+        <motion.div
           role="dialog"
           aria-modal="true"
           aria-label={`Foto kenangan: ${current.title}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          onClick={onClose}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-3 sm:p-6"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.18 }}
+            onClick={(e) => e.stopPropagation()}
             className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-paper-border bg-paper text-ink shadow-2xl md:flex-row"
           >
             {/* Close Button */}
@@ -178,7 +184,7 @@ export function PhotoLightbox({ items, activeIndex, onClose, onNavigate }: Photo
               </div>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       )}
     </AnimatePresence>
   );

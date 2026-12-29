@@ -6,7 +6,7 @@ Aplikasi web perayaan interaktif 5 modul untuk **Rima Maharani, S.Kep.** (calon 
 1. **Interactive Scrapbook (`#scrapbook`)**: Amplop wax-seal pembuka, buku catatan spiral (otomatis jadi top-spiral di iPhone), surat wisuda S.Kep. & Profesi Ners, surat Anniversary 06 Januari, roll film 35mm, kartu penutup perangko, Retro Cassette Playlist Deck, dan portal masuk museum.
 2. **Code a Love Letter in Python (`#python`)**: Pengalaman 3 tahap (Segel amplop ASCII -> Surat mesin tik -> Mawar ASCII mekar) dengan panel kode Python live yang tersinkronisasi.
 3. **3D Volumetric ASCII Bouquet (`#bouquet`)**: Buket mawar 3D berpendar yang seluruh kelopak, daun, batang, pembungkus, dan pitanya tersusun dari huruf `"iloveyourima"`. Bisa diputar 360°, di-zoom hingga huruf terlihat tajam, ganti warna (`Pink`, `Crimson Red`, `Pearl White`), dan Replay Bloom.
-4. **Museum Galeri Demany (`#museum`)**: Simulator galeri 3D interaktif dengan karakter chibi Rima (bisa toggle Toga S.Kep.) & Denny (Companion NPC dengan bubble dialog), kontrol `WASD`/Mouse di Desktop dan Virtual Joystick + Swipe di iPhone, serta 12 bingkai foto yang bisa diinspeksi.
+4. **Museum Galeri Denara (`#museum`)**: Simulator galeri 3D interaktif dengan karakter chibi Rima (bisa toggle Toga S.Kep.) & Denny (Companion NPC dengan bubble dialog), kontrol `WASD`/Mouse di Desktop dan Virtual Joystick + Swipe di iPhone, serta 12 bingkai foto yang bisa diinspeksi.
 5. **Galeri Denny & Rima (`#gallery`)**: Album foto responsif dengan filter chapter (`Semua Momen`, `22nd Birthday`, `Road to S.Kep. & Ners`, `Anniversary 06 Jan`) dan Lightbox swipeable lengkap dengan tombol Suka & Simpan.
 
 ---

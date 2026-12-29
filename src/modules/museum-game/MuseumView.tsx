@@ -30,7 +30,7 @@ export default function MuseumView({ onExit, onOpenPlaylist }: MuseumViewProps) 
   const [doorsOpen, setDoorsOpen] = useState(false);
   const [wearingToga, setWearingToga] = useState(true);
   const [activeCollection, setActiveCollection] = useState<MuseumCollectionId>('curated');
-  const [wingName, setWingName] = useState('Atrium Utama DEMANY');
+  const [wingName, setWingName] = useState('Atrium Utama DENARA');
   const [nearbyExhibit, setNearbyExhibit] = useState<MuseumExhibitPlacement | null>(null);
   const [activeExhibit, setActiveExhibit] = useState<MuseumExhibitPlacement | null>(null);
   const [nearCake, setNearCake] = useState(false);
@@ -109,7 +109,7 @@ export default function MuseumView({ onExit, onOpenPlaylist }: MuseumViewProps) 
         <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center text-museum-ink">
           <h2 className="font-serif text-2xl font-bold">Museum 3D sedang memulihkan layar</h2>
           <p className="mt-2 max-w-xs text-sm text-ink-muted">
-            Ketuk tombol di bawah untuk kembali masuk ke Museum Galeri Demany.
+            Ketuk tombol di bawah untuk kembali masuk ke Museum Galeri Denara.
           </p>
           <button
             type="button"
@@ -267,7 +267,7 @@ export default function MuseumView({ onExit, onOpenPlaylist }: MuseumViewProps) 
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="flex h-full w-1/2 items-center justify-start border-l-2 border-gold-light bg-crimson-deep pl-4 text-gold-light"
             >
-              <span className="font-serif text-2xl sm:text-4xl font-bold tracking-wider">DEMANY</span>
+              <span className="font-serif text-2xl sm:text-4xl font-bold tracking-wider">DENARA</span>
             </motion.div>
           </div>
         )}
