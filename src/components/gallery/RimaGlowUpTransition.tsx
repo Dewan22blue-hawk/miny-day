@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MoveHorizontal, Pause, Play, Sparkles } from 'lucide-react';
+import { MoveHorizontal, Pause, Play } from 'lucide-react';
 import { GLOW_UP_PAIRS } from '../../data/photoManifest';
 import { useAudioPlayer } from '../../context/AudioContext';
 import { useDeviceProfile } from '../../hooks/useDeviceProfile';
+import { CelebrationCardFrame, HandDrawnTitleAccent } from '../../modules/scrapbook/CelebrationEffects';
 
 interface RimaGlowUpTransitionProps {
   compact?: boolean;
@@ -78,21 +79,23 @@ export function RimaGlowUpTransition({
 
   return (
     <section
+      id="scrapbook-glowup"
       aria-label="Transisi Rima Cilik ke Rima Dewasa"
       className={compact ? 'mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12' : 'w-full py-6'}
     >
-      <div className="paper-grain rounded-3xl border border-paper-border p-5 sm:p-8 text-ink shadow-paper">
-        {/* Header & Mode Switcher */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="inline-flex items-center gap-1.5 font-hand text-2xl font-bold text-crimson">
-              <Sparkles className="h-4 w-4 text-gold-deep" aria-hidden="true" />
-              <span>Then &amp; Now</span>
-            </p>
-            <h2 className="font-serif text-[clamp(1.6rem,4vw,2.3rem)] font-bold leading-tight text-ink">
-              Dari Rima Cilik ke Rima Maharani, S.Kep.
-            </h2>
-          </div>
+      <CelebrationCardFrame theme="birthday" showBunting={compact}>
+        <div className="paper-grain rounded-3xl border-2 border-gold/45 p-5 sm:p-8 text-ink shadow-paper">
+          {/* Header & Mode Switcher */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="font-hand text-2xl font-bold text-crimson">
+                Then &amp; Now / 22nd Glow-Up
+              </p>
+              <HandDrawnTitleAccent color="#C99A45" className="mt-0.5 w-32 h-2" />
+              <h2 className="font-serif text-[clamp(1.6rem,4vw,2.3rem)] font-bold leading-tight text-ink">
+                Dari Rima Cilik ke Rima Maharani, S.Kep.
+              </h2>
+            </div>
 
           <div
             role="group"
@@ -346,7 +349,7 @@ export function RimaGlowUpTransition({
                         {p.title}
                       </p>
                       <p className="truncate text-[11px] text-ink-muted">
-                        {p.beforeLabel} → {p.afterLabel}
+                        {p.beforeLabel} ke {p.afterLabel}
                       </p>
                     </div>
                   </button>
@@ -356,6 +359,7 @@ export function RimaGlowUpTransition({
           </div>
         </div>
       </div>
+      </CelebrationCardFrame>
     </section>
   );
 }

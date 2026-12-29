@@ -1,5 +1,8 @@
+import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ListMusic, Pause, Play, SkipForward } from 'lucide-react';
 import { useAudioPlayer } from '../../context/AudioContext';
+import { useDeviceProfile } from '../../hooks/useDeviceProfile';
 import type { ModuleId } from '../../types/celebration';
 
 interface CassetteMiniPlayerProps {
@@ -14,7 +17,39 @@ export function CassetteMiniPlayer({
   compact = false,
 }: CassetteMiniPlayerProps) {
   const { currentTrack, isPlaying, progress, togglePlay, nextTrack } = useAudioPlayer();
+  const { prefersReducedMotion } = useDeviceProfile();
 
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [isWoken, setIsWoken] = useState(true);
+  const wakeTimerRef = useRef<number | null>(null);
+
+  const scheduleFade = (delayMs = 2600) => {
+    if (wakeTimerRef.current !== null) {
+      window.clearTimeout(wakeTimerRef.current);
+    }
+    wakeTimerRef.current = window.setTimeout(() => {
+      setIsWoken(false);
+      wakeTimerRef.current = null;
+    }, delayMs);
+  };
+
+  const wakeBriefly = (delayMs = 2800) => {
+    setIsWoken(true);
+    scheduleFade(delayMs);
+  };
+
+  // Muncul sebentar saat halaman pertama kali dibuka atau lagu berganti, lalu memudar halus
+  useEffect(() => {
+    wakeBriefly(2400);
+    return () => {
+      if (wakeTimerRef.current !== null) {
+        window.clearTimeout(wakeTimerRef.current);
+      }
+    };
+  }, [currentTrack.id]);
+
+  const isActive = isHovered || isFocused || isWoken;
   const isLight = activeModule === 'museum';
 
   const surfaceClass = isLight
@@ -27,8 +62,32 @@ export function CassetteMiniPlayer({
         compact ? 'sm:right-4' : 'sm:right-5'
       }`}
     >
-      <div
-        className={`pointer-events-auto relative overflow-hidden flex items-center gap-1 rounded-full border p-1 shadow-dock backdrop-blur-md ${surfaceClass}`}
+      <motion.div
+        initial={false}
+        animate={
+          prefersReducedMotion
+            ? { opacity: isActive ? 1 : 0.45, y: 0, scale: 1 }
+            : isActive
+              ? { opacity: 1, y: 2, scale: 1.02 }
+              : { opacity: 0.34, y: -3, scale: 0.95 }
+        }
+        transition={
+          prefersReducedMotion
+            ? { duration: 0.15 }
+            : { type: 'spring', stiffness: 360, damping: 28, mass: 0.8 }
+        }
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onPointerDown={() => wakeBriefly(3200)}
+        onFocus={() => setIsFocused(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            setIsFocused(false);
+          }
+        }}
+        className={`pointer-events-auto relative overflow-hidden flex items-center gap-1 rounded-full border p-1 backdrop-blur-md transition-shadow duration-300 ${
+          isActive ? 'shadow-dock' : 'shadow-sm'
+        } ${surfaceClass}`}
       >
         {/* Subtle bottom Spotify progress line */}
         <span
@@ -43,7 +102,10 @@ export function CassetteMiniPlayer({
 
         <button
           type="button"
-          onClick={togglePlay}
+          onClick={() => {
+            wakeBriefly(2800);
+            togglePlay();
+          }}
           aria-label={isPlaying ? `Jeda lagu ${currentTrack.title}` : `Putar lagu ${currentTrack.title}`}
           className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1DB954] text-black transition-transform active:scale-95"
         >
@@ -57,7 +119,10 @@ export function CassetteMiniPlayer({
         {!compact && (
           <button
             type="button"
-            onClick={onOpenPlaylist}
+            onClick={() => {
+              wakeBriefly(2800);
+              onOpenPlaylist();
+            }}
             aria-label="Buka playlist musik"
             className="hidden sm:flex max-w-[165px] flex-col items-start px-2 text-left"
           >
@@ -72,7 +137,10 @@ export function CassetteMiniPlayer({
 
         <button
           type="button"
-          onClick={nextTrack}
+          onClick={() => {
+            wakeBriefly(2800);
+            nextTrack();
+          }}
           aria-label="Lagu berikutnya"
           className="flex h-10 w-10 items-center justify-center rounded-full text-white/85 hover:bg-white/10 active:opacity-75"
         >
@@ -81,13 +149,16 @@ export function CassetteMiniPlayer({
 
         <button
           type="button"
-          onClick={onOpenPlaylist}
+          onClick={() => {
+            wakeBriefly(2800);
+            onOpenPlaylist();
+          }}
           aria-label="Pilih lagu playlist Rima"
           className="flex h-10 w-10 items-center justify-center rounded-full text-white/85 hover:bg-white/10 active:opacity-75"
         >
           <ListMusic className="h-4 w-4" aria-hidden="true" />
         </button>
-      </div>
+      </motion.div>
     </div>
   );
 }

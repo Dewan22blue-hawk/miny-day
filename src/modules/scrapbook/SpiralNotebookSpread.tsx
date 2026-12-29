@@ -5,7 +5,18 @@ import { CELEBRATION_META, FLIPBOOK_SPREADS, MEMORIES } from '../../data/memorie
 import type { FlipbookSpread, MemoryItem } from '../../types/celebration';
 import { MemoryImage } from '../../components/common/MemoryImage';
 import { useAudioPlayer } from '../../context/AudioContext';
-import { Cupcake22Art, NursingGradBadgeArt, StarSticker } from './ScrapbookArt';
+import { useDeviceProfile } from '../../hooks/useDeviceProfile';
+import {
+  BirthdayBuntingArt,
+  Cupcake22Art,
+  FloralBouquetCorner,
+  LaurelWreathCorner,
+  NursingGradBadgeArt,
+  PostmarkStamp,
+  StarSticker,
+  WashiTapeStrip,
+} from './ScrapbookArt';
+import { CelebrationBurst, HandDrawnTitleAccent } from './CelebrationEffects';
 
 interface SpiralNotebookSpreadProps {
   onOpenPhoto: (memoryId: string) => void;
@@ -51,6 +62,7 @@ function LeftPageContent({ spread }: { spread: FlipbookSpread }) {
             <h2 className="mt-1 font-serif text-[clamp(1.5rem,3.6vw,2.2rem)] font-bold leading-tight text-ink">
               {spread.heading}
             </h2>
+            <HandDrawnTitleAccent color="#D4A351" className="mt-1 w-32 h-2" />
           </div>
         </div>
 
@@ -61,7 +73,13 @@ function LeftPageContent({ spread }: { spread: FlipbookSpread }) {
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-between gap-4 border-t border-paper-border pt-3.5">
+      <div className="relative mt-6 flex items-center justify-between gap-4 border-t border-paper-border pt-3.5">
+        <PostmarkStamp
+          topText={spread.chapter === 'graduation' ? 'S.KEP -> NS.' : '06 JAN · 22ND'}
+          bottomText="DENARA POST"
+          tone={spread.chapter === 'graduation' ? 'gold' : 'crimson'}
+          className="pointer-events-none absolute -top-11 right-2 hidden h-12 w-24 opacity-55 sm:block"
+        />
         <div>
           <p className="font-hand text-2xl text-crimson">{spread.signature}</p>
           <p className="text-xs text-ink-muted">
@@ -94,10 +112,10 @@ function RightPageContent({
   return (
     <div className="paper-grain relative flex h-full flex-col items-center justify-between p-6 sm:p-8 md:p-10 md:pl-12 text-ink select-none">
       <div className="relative my-auto flex w-full max-w-[310px] flex-col items-center">
-        {/* Washi Tape */}
-        <div
-          aria-hidden="true"
-          className="absolute -top-3 left-1/2 z-20 h-7 w-28 -translate-x-1/2 -rotate-2 rounded-sm bg-gold-light/75 shadow-sm"
+        {/* Torn-edge Archival Washi Tape */}
+        <WashiTapeStrip
+          variant={spread.chapter === 'anniversary' ? 'crimson' : 'gold'}
+          className="pointer-events-none absolute -top-3 left-1/2 z-20 h-6 w-28 -translate-x-1/2 -rotate-2 drop-shadow-sm"
         />
 
         {/* Star Stickers */}
@@ -190,7 +208,7 @@ function RightPageContent({
             }}
             className="font-hand text-lg font-bold text-crimson hover:underline"
           >
-            Geser / balik halaman →
+            Geser atau ketuk untuk balik halaman
           </button>
         ) : (
           <span className="font-hand text-lg text-gold-deep">Halaman terakhir</span>
@@ -202,10 +220,12 @@ function RightPageContent({
 
 export function SpiralNotebookSpread({ onOpenPhoto }: SpiralNotebookSpreadProps) {
   const { playSfx } = useAudioPlayer();
+  const { prefersReducedMotion } = useDeviceProfile();
   const [pageIndex, setPageIndex] = useState(0);
   const [activeFlip, setActiveFlip] = useState<ActiveFlip | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [autoPlay, setAutoPlay] = useState(false);
+  const [milestoneBurstKey, setMilestoneBurstKey] = useState(0);
 
   const bookRef = useRef<HTMLDivElement | null>(null);
   const mobileBookRef = useRef<HTMLDivElement | null>(null);
@@ -216,6 +236,7 @@ export function SpiralNotebookSpread({ onOpenPhoto }: SpiralNotebookSpreadProps)
   const frontShadowOpacity = useTransform(leafAngle, [0, -90, -180], [0, 0.36, 0.42]);
   const backShadowOpacity = useTransform(leafAngle, [0, -90, -180], [0.42, 0.36, 0]);
   const castShadowOpacity = useTransform(leafAngle, [0, -90, -180], [0, 0.24, 0]);
+  const creaseGlareOpacity = useTransform(leafAngle, [0, -60, -90, -120, -180], [0, 0.22, 0.32, 0.22, 0]);
 
   // Real-time 3D angle for Mobile single-page swipe flip
   const mobileAngle = useMotionValue(0);
@@ -469,6 +490,30 @@ export function SpiralNotebookSpread({ onOpenPhoto }: SpiralNotebookSpreadProps)
     return () => window.clearInterval(timer);
   }, [autoPlay, flipTo, pageIndex, totalPages]);
 
+  // Keyboard navigation (ArrowLeft / ArrowRight)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      if (e.key === 'ArrowRight') {
+        setAutoPlay(false);
+        handleNext();
+      } else if (e.key === 'ArrowLeft') {
+        setAutoPlay(false);
+        handlePrev();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleNext, handlePrev]);
+
+  // Subtle celebration burst when landing on milestone spreads (Wisuda / Anniversary)
+  useEffect(() => {
+    if (pageIndex === 2 || pageIndex === 4) {
+      setMilestoneBurstKey((k) => k + 1);
+    }
+  }, [pageIndex]);
+
   const currentSpread = FLIPBOOK_SPREADS[pageIndex];
   const leftBaseSpread =
     activeFlip && activeFlip.direction === 'prev'
@@ -540,6 +585,26 @@ export function SpiralNotebookSpread({ onOpenPhoto }: SpiralNotebookSpreadProps)
       {/* DESKTOP / TABLET (md+): FLIPHTML5 REAL-TIME DRAG 3D TWO-PAGE BOOK     */}
       {/* ===================================================================== */}
       <div className="relative hidden md:block [perspective:2200px]">
+        <CelebrationBurst burstKey={milestoneBurstKey} theme={currentSpread.chapter} />
+
+        {/* Dynamic Celebration Frame Accents based on active chapter */}
+        {currentSpread.chapter === 'birthday' && (
+          <div className="pointer-events-none absolute -top-5 inset-x-8 z-30">
+            <BirthdayBuntingArt className="h-8 w-full opacity-90" />
+          </div>
+        )}
+        {currentSpread.chapter === 'graduation' ? (
+          <>
+            <LaurelWreathCorner className="pointer-events-none absolute -left-4 -top-4 z-30 h-16 w-16 sticker-diecut" />
+            <LaurelWreathCorner flipX className="pointer-events-none absolute -right-4 -top-4 z-30 h-16 w-16 sticker-diecut" />
+          </>
+        ) : (
+          <>
+            <FloralBouquetCorner className="pointer-events-none absolute -left-4 -top-4 z-30 h-16 w-16 sticker-diecut" />
+            <FloralBouquetCorner flipX flipY className="pointer-events-none absolute -bottom-4 -right-4 z-30 h-16 w-16 sticker-diecut" />
+          </>
+        )}
+
         {/* Stacked Page Edges for 3D Book Thickness */}
         <div
           aria-hidden="true"
@@ -663,6 +728,12 @@ export function SpiralNotebookSpread({ onOpenPhoto }: SpiralNotebookSpreadProps)
                   style={{ opacity: frontShadowOpacity }}
                   className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-black/15"
                 />
+                {!prefersReducedMotion && (
+                  <motion.div
+                    style={{ opacity: creaseGlareOpacity }}
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/35 to-transparent"
+                  />
+                )}
               </div>
 
               {/* Back Face (Left Page Side) */}
@@ -749,7 +820,18 @@ export function SpiralNotebookSpread({ onOpenPhoto }: SpiralNotebookSpreadProps)
       </div>
 
       {/* Flipbook Navigation Controls Bar (Accessible on iPhone & Desktop) */}
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-paper/25 bg-crimson-deep/85 px-4 py-3 text-paper shadow-paper">
+      <div className="relative mt-7 overflow-hidden rounded-2xl border border-paper/25 bg-crimson-deep/85 text-paper shadow-paper">
+        {autoPlay && !prefersReducedMotion && (
+          <motion.div
+            key={`autobaca-${pageIndex}`}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 6.5, ease: 'linear' }}
+            style={{ transformOrigin: 'left center' }}
+            className="h-1 w-full bg-gold-light"
+          />
+        )}
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
         <button
           type="button"
           onClick={() => {
@@ -818,6 +900,7 @@ export function SpiralNotebookSpread({ onOpenPhoto }: SpiralNotebookSpreadProps)
           <span>Berikutnya</span>
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
+        </div>
       </div>
     </section>
   );

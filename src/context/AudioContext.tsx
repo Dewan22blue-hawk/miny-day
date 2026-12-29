@@ -469,42 +469,16 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     };
   }, [isPlaying, isFallbackSynth]);
 
-  // Auto-play playlist starting with "Kita Lewati Berdua" on load, with graceful first-gesture unlock for Safari/Chrome
+  // Clean up audio resources on unmount (playback starts when Rima opens the envelope or clicks Play)
   useEffect(() => {
-    loadAndPlayTrack(0);
-
-    const unlockOnGesture = () => {
-      if (!isPlayingRef.current && !userPausedRef.current) {
-        ensureWebAudio();
-        if (audioElRef.current && audioElRef.current.src) {
-          audioElRef.current
-            .play()
-            .then(() => {
-              setIsPlaying(true);
-              isPlayingRef.current = true;
-            })
-            .catch(() => {
-              loadAndPlayTrack(trackIndexRef.current);
-            });
-        } else {
-          loadAndPlayTrack(trackIndexRef.current);
-        }
-      }
-    };
-
-    window.addEventListener('pointerdown', unlockOnGesture, { once: true, capture: true });
-    window.addEventListener('keydown', unlockOnGesture, { once: true, capture: true });
-
     return () => {
-      window.removeEventListener('pointerdown', unlockOnGesture, { capture: true });
-      window.removeEventListener('keydown', unlockOnGesture, { capture: true });
       stopSynthLoop();
       audioElRef.current?.pause();
       if (webAudioRef.current) {
         void webAudioRef.current.close();
       }
     };
-  }, [ensureWebAudio, loadAndPlayTrack, stopSynthLoop]);
+  }, [stopSynthLoop]);
 
   const currentTrack = AUDIO_PLAYLIST[currentTrackIndex] ?? AUDIO_PLAYLIST[0];
 

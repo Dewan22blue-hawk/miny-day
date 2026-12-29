@@ -91,6 +91,7 @@ function CelebrationShell() {
                   const idx = MEMORIES.findIndex((m) => m.id === memoryId);
                   openLightbox(MEMORIES, idx >= 0 ? idx : 0);
                 }}
+                onOpenAlbumPhoto={(items, index) => openLightbox(items, index)}
               />
             </Suspense>
           )}

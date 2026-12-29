@@ -323,7 +323,7 @@ export const MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-13',
-    title: 'Bismillah Pelaminan 2029/2030',
+    title: 'Bismillah Pelaminan 2029',
     date: 'Target 2029 / 2030',
     chapter: 'anniversary',
     story: 'Foto background biru kemeja putih ini jadi doa dan niat serius aku: semoga di tahun 2029 atau 2030 nanti aku segera dimudahkan untuk menghalalkan kamu, Rima Maharani kesayanganku.',
@@ -339,17 +339,17 @@ export const MEMORIES: MemoryItem[] = [
 export const PELAMINAN_VISION = {
   targetYear: '2029 / 2030',
   badge: 'Bismillah Menuju Halal',
-  heading: 'Cita-Cita & Doa untuk Tahun 2029/2030',
+  heading: 'Cita-Cita & Doa untuk Tahun 2029',
   subheading: 'Background Biru, Kemeja Putih, dan Satu Niat yang Serius',
   dennyPhotoUrl: '/photos-web/bismillah-pelaminan/denny.jpg',
   rimaPhotoUrl: '/photos-web/bismillah-pelaminan/rima.jpg',
   togetherPhotoUrl: '/photos-web/bismillah-pelaminan/denny-rima.jpg',
-  dennyLabel: 'Denny',
+  dennyLabel: 'Denny Irawan, S.Kom.',
   rimaLabel: 'Rima Maharani, S.Kep.',
   togetherLabel: 'Denny & Rima Maharani',
   message:
     'Foto background biru kemeja putih ini aku simpan sebagai pengingat tujuan terbesar kita. Semoga setelah langkah Profesi Ners kamu lancar dan semua persiapan kita dimudahkan, di tahun 2029 atau 2030 nanti aku segera bisa menghalalkan kamu, Rima Maharani kesayanganku.',
-  dua: 'Aamiin ya Rabbal Alamin. Bismillah pelaminan 2029/2030.',
+  dua: 'Aamiin ya Rabbal Alamin. Bismillah pelaminan 2029.',
 };
 
 export const DENNY_MUSEUM_LINES: string[] = [
