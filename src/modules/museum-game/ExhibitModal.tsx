@@ -3,15 +3,16 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { CHAPTER_LABELS } from '../../data/memories';
 import { MemoryImage } from '../../components/common/MemoryImage';
-import { MUSEUM_EXHIBITS, type MuseumExhibitPlacement } from './museumLayout';
+import type { MuseumExhibitPlacement } from './museumLayout';
 
 interface ExhibitModalProps {
+  exhibits: MuseumExhibitPlacement[];
   exhibit: MuseumExhibitPlacement | null;
   onClose: () => void;
   onSelect: (exhibit: MuseumExhibitPlacement) => void;
 }
 
-export function ExhibitModal({ exhibit, onClose, onSelect }: ExhibitModalProps) {
+export function ExhibitModal({ exhibits, exhibit, onClose, onSelect }: ExhibitModalProps) {
   useEffect(() => {
     if (!exhibit) return;
     const onKey = (e: KeyboardEvent) => {
@@ -22,13 +23,13 @@ export function ExhibitModal({ exhibit, onClose, onSelect }: ExhibitModalProps) 
   }, [exhibit, onClose]);
 
   const currentIdx = exhibit
-    ? MUSEUM_EXHIBITS.findIndex((item) => item.memory.id === exhibit.memory.id)
+    ? exhibits.findIndex((item) => item.memory.id === exhibit.memory.id)
     : -1;
 
   const go = (step: number) => {
-    if (currentIdx < 0) return;
-    const nextIdx = (currentIdx + step + MUSEUM_EXHIBITS.length) % MUSEUM_EXHIBITS.length;
-    onSelect(MUSEUM_EXHIBITS[nextIdx]);
+    if (currentIdx < 0 || exhibits.length === 0) return;
+    const nextIdx = (currentIdx + step + exhibits.length) % exhibits.length;
+    onSelect(exhibits[nextIdx]);
   };
 
   return (
@@ -38,7 +39,7 @@ export function ExhibitModal({ exhibit, onClose, onSelect }: ExhibitModalProps) 
           role="dialog"
           aria-modal="true"
           aria-label={`Plakat museum: ${exhibit.memory.title}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4"
         >
           <motion.div
             initial={{ opacity: 0, y: 18, scale: 0.96 }}
@@ -86,7 +87,7 @@ export function ExhibitModal({ exhibit, onClose, onSelect }: ExhibitModalProps) 
                   <span>Sebelumnya</span>
                 </button>
                 <span className="font-mono text-xs text-ink-muted">
-                  {currentIdx + 1}/{MUSEUM_EXHIBITS.length}
+                  {currentIdx + 1}/{exhibits.length}
                 </span>
                 <button
                   type="button"

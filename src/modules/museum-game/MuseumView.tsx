@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { AnimatePresence, motion } from 'framer-motion';
 import * as THREE from 'three';
@@ -8,7 +8,13 @@ import { PlayerController } from './PlayerController';
 import { VirtualJoystick } from './VirtualJoystick';
 import { MuseumHud } from './MuseumHud';
 import { ExhibitModal } from './ExhibitModal';
-import type { MuseumExhibitPlacement } from './museumLayout';
+import { MuseumCakeModal } from './MuseumCakeModal';
+import {
+  MUSEUM_COLLECTIONS,
+  buildMuseumExhibits,
+  type MuseumCollectionId,
+  type MuseumExhibitPlacement,
+} from './museumLayout';
 import { useDeviceProfile } from '../../hooks/useDeviceProfile';
 import { useAudioPlayer } from '../../context/AudioContext';
 
@@ -23,10 +29,27 @@ export default function MuseumView({ onExit, onOpenPlaylist }: MuseumViewProps) 
 
   const [doorsOpen, setDoorsOpen] = useState(false);
   const [wearingToga, setWearingToga] = useState(true);
+  const [activeCollection, setActiveCollection] = useState<MuseumCollectionId>('curated');
   const [wingName, setWingName] = useState('Atrium Utama DEMANY');
   const [nearbyExhibit, setNearbyExhibit] = useState<MuseumExhibitPlacement | null>(null);
   const [activeExhibit, setActiveExhibit] = useState<MuseumExhibitPlacement | null>(null);
+  const [nearCake, setNearCake] = useState(false);
+  const [cakeModalOpen, setCakeModalOpen] = useState(false);
+  const [candlesLit, setCandlesLit] = useState(true);
+  const [cakeSliced, setCakeSliced] = useState(false);
   const [contextLost, setContextLost] = useState(false);
+
+  const exhibits = useMemo(() => buildMuseumExhibits(activeCollection), [activeCollection]);
+
+  const cycleCollection = useCallback(() => {
+    playSfx('click');
+    setNearbyExhibit(null);
+    setActiveExhibit(null);
+    setActiveCollection((curr) => {
+      const idx = MUSEUM_COLLECTIONS.findIndex((c) => c.id === curr);
+      return MUSEUM_COLLECTIONS[(idx + 1) % MUSEUM_COLLECTIONS.length].id;
+    });
+  }, [playSfx]);
 
   const rimaRef = useRef<THREE.Group>(null);
   const speedRef = useRef(0);
@@ -116,8 +139,16 @@ export default function MuseumView({ onExit, onOpenPlaylist }: MuseumViewProps) 
           <pointLight position={[0, 3.8, -0.5]} intensity={1.1} distance={14} color="#FFE5B8" />
 
           <MuseumEnvironment
+            exhibits={exhibits}
             nearbyExhibitId={nearbyExhibit?.memory.id ?? null}
+            nearCake={nearCake}
+            candlesLit={candlesLit}
+            cakeSliced={cakeSliced}
             onSelectExhibit={handleSelectExhibit}
+            onOpenCakeModal={() => {
+              playSfx('click');
+              setCakeModalOpen(true);
+            }}
           />
 
           <RimaCharacter
@@ -126,34 +157,55 @@ export default function MuseumView({ onExit, onOpenPlaylist }: MuseumViewProps) 
             wearingToga={wearingToga}
           />
 
-          <DennyCompanion rimaRef={rimaRef} dennyPosRef={dennyPosRef} />
+          <DennyCompanion
+            rimaRef={rimaRef}
+            dennyPosRef={dennyPosRef}
+            hideBubble={Boolean(activeExhibit || cakeModalOpen)}
+          />
 
           <PlayerController
+            exhibits={exhibits}
             rimaRef={rimaRef}
             speedRef={speedRef}
             joystickRef={joystickRef}
             orbitDeltaRef={orbitDeltaRef}
             rimaPosRef={rimaPosRef}
             activeModal={activeExhibit}
+            cakeModalOpen={cakeModalOpen}
             onNearbyChange={setNearbyExhibit}
+            onNearCakeChange={setNearCake}
             onWingChange={setWingName}
             onInspectNearby={handleInspectNearby}
+            onInteractCake={() => {
+              playSfx('click');
+              setCakeModalOpen(true);
+            }}
           />
         </Canvas>
       )}
 
       {/* Museum Minimal HUD */}
       <MuseumHud
+        exhibits={exhibits}
+        activeCollection={activeCollection}
         wingName={wingName}
         wearingToga={wearingToga}
         nearbyExhibit={nearbyExhibit}
+        nearCake={nearCake}
+        candlesLit={candlesLit}
+        cakeSliced={cakeSliced}
         rimaPosRef={rimaPosRef}
         dennyPosRef={dennyPosRef}
+        onCycleCollection={cycleCollection}
         onToggleToga={() => {
           playSfx('click');
           setWearingToga((v) => !v);
         }}
         onInspectNearby={handleInspectNearby}
+        onOpenCakeModal={() => {
+          playSfx('click');
+          setCakeModalOpen(true);
+        }}
         onOpenPlaylist={onOpenPlaylist}
         onExit={onExit}
       />
@@ -170,9 +222,31 @@ export default function MuseumView({ onExit, onOpenPlaylist }: MuseumViewProps) 
 
       {/* Exhibit Placard Inspection Modal */}
       <ExhibitModal
+        exhibits={exhibits}
         exhibit={activeExhibit}
         onClose={() => setActiveExhibit(null)}
         onSelect={(next) => setActiveExhibit(next)}
+      />
+
+      {/* Interactive Birthday Cake Modal */}
+      <MuseumCakeModal
+        open={cakeModalOpen}
+        candlesLit={candlesLit}
+        cakeSliced={cakeSliced}
+        onBlowCandles={() => {
+          playSfx('blow');
+          setCandlesLit(false);
+        }}
+        onSliceCake={() => {
+          playSfx('chime');
+          setCakeSliced(true);
+        }}
+        onResetCake={() => {
+          playSfx('click');
+          setCandlesLit(true);
+          setCakeSliced(false);
+        }}
+        onClose={() => setCakeModalOpen(false)}
       />
 
       {/* Entry Double-Door Opening Transition */}

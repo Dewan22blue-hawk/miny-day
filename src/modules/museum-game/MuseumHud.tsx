@@ -1,31 +1,48 @@
 import { useEffect, useRef } from 'react';
-import { Eye, GraduationCap, ListMusic, LogOut } from 'lucide-react';
-import { MUSEUM_EXHIBITS, type MuseumExhibitPlacement } from './museumLayout';
+import { Cake, Eye, GraduationCap, Images, ListMusic, LogOut } from 'lucide-react';
+import type { MuseumCollectionId, MuseumExhibitPlacement } from './museumLayout';
+import { MUSEUM_COLLECTIONS } from './museumLayout';
 
 interface MuseumHudProps {
+  exhibits: MuseumExhibitPlacement[];
+  activeCollection: MuseumCollectionId;
   wingName: string;
   wearingToga: boolean;
   nearbyExhibit: MuseumExhibitPlacement | null;
+  nearCake: boolean;
+  candlesLit: boolean;
+  cakeSliced: boolean;
   rimaPosRef: React.MutableRefObject<{ x: number; z: number }>;
   dennyPosRef: React.MutableRefObject<{ x: number; z: number }>;
+  onCycleCollection: () => void;
   onToggleToga: () => void;
   onInspectNearby: () => void;
+  onOpenCakeModal: () => void;
   onOpenPlaylist: () => void;
   onExit: () => void;
 }
 
 export function MuseumHud({
+  exhibits,
+  activeCollection,
   wingName,
   wearingToga,
   nearbyExhibit,
+  nearCake,
+  candlesLit,
+  cakeSliced,
   rimaPosRef,
   dennyPosRef,
+  onCycleCollection,
   onToggleToga,
   onInspectNearby,
+  onOpenCakeModal,
   onOpenPlaylist,
   onExit,
 }: MuseumHudProps) {
   const radarCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const collectionLabel =
+    MUSEUM_COLLECTIONS.find((c) => c.id === activeCollection)?.label ?? 'Highlight & Kita';
 
   // Lightweight 2D minimap radar loop
   useEffect(() => {
@@ -57,7 +74,7 @@ export function MuseumHud({
 
       // Exhibits
       ctx.fillStyle = '#8A621B';
-      for (const ex of MUSEUM_EXHIBITS) {
+      for (const ex of exhibits) {
         ctx.fillRect(toX(ex.position[0]) - 2, toY(ex.position[2]) - 2, 4, 4);
       }
 
@@ -78,7 +95,7 @@ export function MuseumHud({
 
     raf = window.requestAnimationFrame(draw);
     return () => window.cancelAnimationFrame(raf);
-  }, [dennyPosRef, rimaPosRef]);
+  }, [dennyPosRef, rimaPosRef, exhibits]);
 
   return (
     <>
@@ -106,8 +123,18 @@ export function MuseumHud({
           </div>
         </div>
 
-        {/* Top-Right: Toga Toggle + Playlist + Exit */}
-        <div className="pointer-events-auto flex items-center gap-1.5">
+        {/* Top-Right: Switch Wall Photos + Toga Toggle + Playlist + Exit */}
+        <div className="pointer-events-auto flex flex-wrap justify-end items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onCycleCollection}
+            aria-label={`Ganti koleksi foto dinding museum. Aktif: ${collectionLabel}`}
+            className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-gold-light/70 bg-gold-light px-3 py-2 text-xs font-bold text-ink shadow-sm hover:opacity-95"
+          >
+            <Images className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">{collectionLabel}</span>
+          </button>
+
           <button
             type="button"
             onClick={onToggleToga}
@@ -145,21 +172,43 @@ export function MuseumHud({
       </div>
 
       {/* Contextual Interact Button (Bottom-Right) */}
-      {nearbyExhibit && (
+      {(nearbyExhibit || nearCake) && (
         <div className="pointer-events-none fixed bottom-0 right-3 z-30 pb-safe sm:right-6">
-          <button
-            type="button"
-            onClick={onInspectNearby}
-            className="pointer-events-auto mb-3 flex min-h-[52px] items-center gap-2.5 rounded-2xl border-2 border-gold-light bg-crimson px-5 py-3 text-left text-paper shadow-2xl transition-transform active:scale-95"
-          >
-            <Eye className="h-5 w-5 shrink-0 text-gold-light" aria-hidden="true" />
-            <div>
-              <span className="block text-xs font-bold leading-tight">Lihat Foto</span>
-              <span className="block max-w-[140px] truncate text-[11px] text-paper/85">
-                {nearbyExhibit.memory.title}
-              </span>
-            </div>
-          </button>
+          {nearbyExhibit ? (
+            <button
+              type="button"
+              onClick={onInspectNearby}
+              className="pointer-events-auto mb-3 flex min-h-[52px] items-center gap-2.5 rounded-2xl border-2 border-gold-light bg-crimson px-5 py-3 text-left text-paper shadow-2xl transition-transform active:scale-95"
+            >
+              <Eye className="h-5 w-5 shrink-0 text-gold-light" aria-hidden="true" />
+              <div>
+                <span className="block text-xs font-bold leading-tight">Lihat Foto</span>
+                <span className="block max-w-[140px] truncate text-[11px] text-paper/85">
+                  {nearbyExhibit.memory.title}
+                </span>
+              </div>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onOpenCakeModal}
+              className="pointer-events-auto mb-3 flex min-h-[52px] items-center gap-2.5 rounded-2xl border-2 border-gold-light bg-crimson px-5 py-3 text-left text-paper shadow-2xl transition-transform active:scale-95"
+            >
+              <Cake className="h-5 w-5 shrink-0 text-gold-light" aria-hidden="true" />
+              <div>
+                <span className="block text-xs font-bold leading-tight">
+                  {candlesLit
+                    ? 'Tiup Lilin Kue 22'
+                    : !cakeSliced
+                      ? 'Potong Kue Pertama'
+                      : 'Kue Ulang Tahun 22'}
+                </span>
+                <span className="block max-w-[160px] truncate text-[11px] text-paper/85">
+                  Pedestal Atrium DEMANY
+                </span>
+              </div>
+            </button>
+          )}
         </div>
       )}
     </>

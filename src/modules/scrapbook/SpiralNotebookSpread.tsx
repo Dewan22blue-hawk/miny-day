@@ -117,7 +117,11 @@ function RightPageContent({
             className="absolute -right-4 -top-4 z-10 hidden sm:block w-28 rotate-12 rounded bg-white p-1.5 pb-4 shadow-polaroid transition-transform hover:scale-105 hover:z-30"
           >
             <div className="aspect-square overflow-hidden bg-paper-aged">
-              <MemoryImage item={secondaryPhoto} className="h-full w-full object-cover pointer-events-none" />
+              <MemoryImage
+                key={secondaryPhoto.id}
+                item={secondaryPhoto}
+                className="h-full w-full object-cover pointer-events-none"
+              />
             </div>
             <p className="mt-1 truncate font-hand text-xs text-ink text-center">
               {secondaryPhoto.title}
@@ -140,6 +144,7 @@ function RightPageContent({
         >
           <div className="aspect-[4/5] max-h-[300px] w-full overflow-hidden rounded-sm bg-paper-aged">
             <MemoryImage
+              key={primaryPhoto.id}
               item={primaryPhoto}
               loading="eager"
               className="h-full w-full object-cover pointer-events-none"

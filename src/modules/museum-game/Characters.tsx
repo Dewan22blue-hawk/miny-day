@@ -144,9 +144,10 @@ export function RimaCharacter({ groupRef, speedRef, wearingToga }: RimaCharacter
 interface DennyCompanionProps {
   rimaRef: React.RefObject<THREE.Group>;
   dennyPosRef: React.MutableRefObject<{ x: number; z: number }>;
+  hideBubble?: boolean;
 }
 
-export function DennyCompanion({ rimaRef, dennyPosRef }: DennyCompanionProps) {
+export function DennyCompanion({ rimaRef, dennyPosRef, hideBubble = false }: DennyCompanionProps) {
   const groupRef = useRef<THREE.Group>(null);
   const leftLegRef = useRef<THREE.Mesh>(null);
   const rightLegRef = useRef<THREE.Mesh>(null);
@@ -267,11 +268,12 @@ export function DennyCompanion({ rimaRef, dennyPosRef }: DennyCompanionProps) {
         </group>
 
         {/* Floating Speech Bubble */}
-        {bubbleLine && (
+        {bubbleLine && !hideBubble && (
           <Html
             position={[0, 2.02, 0]}
             center
             distanceFactor={10}
+            zIndexRange={[10, 0]}
             style={{ pointerEvents: 'none' }}
           >
             <div className="w-max max-w-[205px] rounded-2xl border border-paper-border bg-paper/95 px-3 py-1.5 text-center text-[11px] font-medium leading-snug text-ink shadow-md">
