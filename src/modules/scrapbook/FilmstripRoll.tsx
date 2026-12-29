@@ -1,16 +1,17 @@
 import { useRef } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { MEMORIES } from '../../data/memories';
 import { MemoryImage } from '../../components/common/MemoryImage';
 import { RibbonBowArt, StarSticker } from './ScrapbookArt';
 
 interface FilmstripRollProps {
   onOpenPhoto: (memoryId: string) => void;
+  onOpenRecap?: () => void;
 }
 
-export function FilmstripRoll({ onOpenPhoto }: FilmstripRollProps) {
+export function FilmstripRoll({ onOpenPhoto, onOpenRecap }: FilmstripRollProps) {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
-  const frames = MEMORIES.slice(0, 8);
+  const frames = MEMORIES;
 
   const scrollByAmount = (delta: number) => {
     scrollerRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
@@ -21,7 +22,7 @@ export function FilmstripRoll({ onOpenPhoto }: FilmstripRollProps) {
       aria-label="Roll film 35mm kenangan Denny dan Rima"
       className="relative w-full py-10 sm:py-14"
     >
-      <div className="mx-auto mb-5 flex max-w-5xl items-end justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto mb-5 flex max-w-5xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6">
         <div>
           <p className="font-hand text-2xl text-gold-light">Candid Roll / 35mm</p>
           <h2 className="font-serif text-[clamp(1.6rem,4vw,2.35rem)] font-bold text-paper">
@@ -29,8 +30,18 @@ export function FilmstripRoll({ onOpenPhoto }: FilmstripRollProps) {
           </h2>
         </div>
 
-        {/* Accessible Scroll Controls (Alternative to swipe) */}
+        {/* Accessible Scroll Controls + Recap Story Trigger */}
         <div className="flex items-center gap-2">
+          {onOpenRecap && (
+            <button
+              type="button"
+              onClick={onOpenRecap}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-gold-light px-4 py-2 text-xs font-bold text-ink shadow-sm active:opacity-85"
+            >
+              <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+              <span>Recap Album Terbaik</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => scrollByAmount(-280)}
@@ -86,7 +97,7 @@ export function FilmstripRoll({ onOpenPhoto }: FilmstripRollProps) {
               <div className="aspect-[4/3] w-full overflow-hidden rounded bg-paper-aged">
                 <MemoryImage
                   item={item}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
               <p className="mt-2 truncate font-hand text-lg text-paper">{item.title}</p>

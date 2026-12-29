@@ -61,3 +61,48 @@ export interface FlipbookSpread {
   polaroidDate: string;
   motif: 'cupcake' | 'grad' | 'heart';
 }
+
+export type AlbumId =
+  | 'highlights'
+  | 'denny-rima'
+  | 'bogor'
+  | 'heritage'
+  | 'kenangan-tutupan'
+  | 'watukarung'
+  | 'ogel-rima'
+  | 'rima-cilik'
+  | 'selfie';
+
+export interface AlbumPhoto {
+  id: string;
+  title: string;
+  date: string;
+  chapter: MemoryChapter;
+  story: string;
+  url: string;
+  thumb: string;
+  width: number;
+  height: number;
+  aspectRatio: '4/5' | '1/1' | '4/3' | '3/4';
+  albumId: AlbumId;
+}
+
+export interface AlbumCollection {
+  id: Exclude<AlbumId, 'highlights'>;
+  title: string;
+  subtitle: string;
+  chapter: MemoryChapter;
+  accentTone: string;
+  videoUrl: string | null;
+  photos: AlbumPhoto[];
+}
+
+export interface GlowUpPair {
+  id: string;
+  title: string;
+  caption: string;
+  beforeLabel: string;
+  afterLabel: string;
+  beforeUrl: string;
+  afterUrl: string;
+}

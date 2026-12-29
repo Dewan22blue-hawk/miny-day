@@ -5,6 +5,8 @@ import { SpiralNotebookSpread } from './SpiralNotebookSpread';
 import { EnvelopeLetterSpreads } from './EnvelopeLetterSpreads';
 import { FilmstripRoll } from './FilmstripRoll';
 import { PostageClosingCard } from './PostageClosingCard';
+import { RimaGlowUpTransition } from '../../components/gallery/RimaGlowUpTransition';
+import { RecapAlbumModal } from '../../components/gallery/RecapAlbumModal';
 
 interface ScrapbookViewProps {
   onEnterMuseum: () => void;
@@ -18,6 +20,7 @@ export default function ScrapbookView({
   onOpenPhoto,
 }: ScrapbookViewProps) {
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
+  const [recapOpen, setRecapOpen] = useState(false);
 
   const scrollToNotebook = () => {
     const el = document.getElementById('scrapbook-notebook');
@@ -40,7 +43,11 @@ export default function ScrapbookView({
         >
           <SpiralNotebookSpread onOpenPhoto={onOpenPhoto} />
           <EnvelopeLetterSpreads onOpenPhoto={onOpenPhoto} />
-          <FilmstripRoll onOpenPhoto={onOpenPhoto} />
+          <RimaGlowUpTransition compact />
+          <FilmstripRoll
+            onOpenPhoto={onOpenPhoto}
+            onOpenRecap={() => setRecapOpen(true)}
+          />
           <PostageClosingCard
             onEnterMuseum={onEnterMuseum}
             onOpenPlaylist={onOpenPlaylist}
@@ -48,6 +55,8 @@ export default function ScrapbookView({
           />
         </motion.div>
       )}
+
+      <RecapAlbumModal open={recapOpen} onClose={() => setRecapOpen(false)} />
     </div>
   );
 }

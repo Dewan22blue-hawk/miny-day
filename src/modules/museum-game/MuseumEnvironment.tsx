@@ -88,7 +88,7 @@ function FramedExhibit({
     };
 
     loader.load(
-      placement.memory.photoUrl,
+      encodeURI(placement.memory.photoUrl),
       (tex) => {
         if (!active) {
           tex.dispose();

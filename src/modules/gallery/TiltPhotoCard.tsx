@@ -42,7 +42,7 @@ export function TiltPhotoCard({ item, onClick }: TiltPhotoCardProps) {
       <div className={`w-full overflow-hidden rounded-xl bg-paper-aged ${ASPECT_CLASS[item.aspectRatio]}`}>
         <MemoryImage
           item={item}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
 
