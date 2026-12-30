@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Landmark, ListMusic, PartyPopper, Pause, Play, SkipBack, SkipForward } from 'lucide-react';
 import { CELEBRATION_META, MEMORIES, SCRAPBOOK_LETTERS } from '../../data/memories';
-import { useAudioPlayer } from '../../context/AudioContext';
+import { useAudioPlayer, useAudioTime } from '../../context/AudioContext';
 import { useDeviceProfile } from '../../hooks/useDeviceProfile';
 import { MemoryImage } from '../../components/common/MemoryImage';
 import {
@@ -62,8 +62,6 @@ export function PostageClosingCard({
   const {
     currentTrack,
     isPlaying,
-    progress,
-    currentTime,
     duration,
     seekTo,
     togglePlay,
@@ -71,6 +69,7 @@ export function PostageClosingCard({
     prevTrack,
     playSfx,
   } = useAudioPlayer();
+  const { progress, currentTime } = useAudioTime();
   const { prefersReducedMotion } = useDeviceProfile();
   const [burstKey, setBurstKey] = useState(0);
 

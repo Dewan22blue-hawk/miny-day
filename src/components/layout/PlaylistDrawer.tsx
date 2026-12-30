@@ -13,7 +13,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { useAudioPlayer } from '../../context/AudioContext';
+import { useAudioPlayer, useAudioTime } from '../../context/AudioContext';
 
 interface PlaylistDrawerProps {
   open: boolean;
@@ -47,8 +47,6 @@ export function PlaylistDrawer({ open, onClose }: PlaylistDrawerProps) {
     isFallbackSynth,
     isShuffle,
     repeatMode,
-    progress,
-    currentTime,
     duration,
     seekTo,
     togglePlay,
@@ -59,6 +57,7 @@ export function PlaylistDrawer({ open, onClose }: PlaylistDrawerProps) {
     selectTrack,
     toggleMute,
   } = useAudioPlayer();
+  const { progress, currentTime } = useAudioTime();
 
   useEffect(() => {
     if (!open) return;

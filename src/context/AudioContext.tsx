@@ -1,9 +1,40 @@
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { AUDIO_PLAYLIST } from '../data/memories';
 import type { AudioTrack } from '../types/celebration';
 
 export type SfxKind = 'envelope' | 'click' | 'cassette' | 'shutter' | 'chime' | 'pageflip' | 'blow';
 export type RepeatMode = 'all' | 'one' | 'off';
+
+interface AudioTimeSnapshot {
+  currentTime: number;
+  progress: number;
+}
+
+const audioTimeListeners = new Set<() => void>();
+let audioTimeSnapshot: AudioTimeSnapshot = { currentTime: 0, progress: 0 };
+
+function emitAudioTime(currentTime: number, progress: number, force = false) {
+  if (!force && Math.abs(currentTime - audioTimeSnapshot.currentTime) < 0.08) {
+    return;
+  }
+  audioTimeSnapshot = { currentTime, progress };
+  audioTimeListeners.forEach((listener) => listener());
+}
+
+function subscribeAudioTime(listener: () => void) {
+  audioTimeListeners.add(listener);
+  return () => {
+    audioTimeListeners.delete(listener);
+  };
+}
+
+function getAudioTimeSnapshot(): AudioTimeSnapshot {
+  return audioTimeSnapshot;
+}
+
+export function useAudioTime(): AudioTimeSnapshot {
+  return useSyncExternalStore(subscribeAudioTime, getAudioTimeSnapshot, getAudioTimeSnapshot);
+}
 
 interface AudioContextValue {
   playlist: AudioTrack[];
@@ -14,8 +45,6 @@ interface AudioContextValue {
   isFallbackSynth: boolean;
   isShuffle: boolean;
   repeatMode: RepeatMode;
-  progress: number;
-  currentTime: number;
   duration: number;
   seekTo: (seconds: number) => void;
   togglePlay: () => void;
@@ -38,8 +67,6 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const [isFallbackSynth, setIsFallbackSynth] = useState(false);
   const [isShuffle, setIsShuffle] = useState(false);
   const [repeatMode, setRepeatMode] = useState<RepeatMode>('all');
-  const [progress, setProgress] = useState(0);
-  const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(46);
 
   const audioElRef = useRef<HTMLAudioElement | null>(null);
@@ -50,6 +77,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const rafClockRef = useRef<number | null>(null);
   const chordStepRef = useRef(0);
   const lastBlowSfxRef = useRef(0);
+  const durationRef = useRef(46);
   const isPlayingRef = useRef(false);
   const isMutedRef = useRef(false);
   const trackIndexRef = useRef(0);
@@ -121,6 +149,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       const track = AUDIO_PLAYLIST[trackIdx] ?? AUDIO_PLAYLIST[0];
       const loopDuration = 46;
       setIsFallbackSynth(true);
+      durationRef.current = loopDuration;
       setDuration(loopDuration);
       chordStepRef.current = Math.floor(synthTimeRef.current / 2.3);
 
@@ -135,13 +164,12 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       trigger();
       synthTimerRef.current = window.setInterval(trigger, 2300);
 
-      // Smooth ~15Hz clock for Remotion-style live lyric typing in fallback mode
+      // Smooth throttled clock for live lyric typing in fallback mode
       synthTickRef.current = window.setInterval(() => {
         if (!isPlayingRef.current) return;
-        synthTimeRef.current = (synthTimeRef.current + 0.066) % loopDuration;
-        setCurrentTime(synthTimeRef.current);
-        setProgress((synthTimeRef.current / loopDuration) * 100);
-      }, 66);
+        synthTimeRef.current = (synthTimeRef.current + 0.085) % loopDuration;
+        emitAudioTime(synthTimeRef.current, (synthTimeRef.current / loopDuration) * 100, true);
+      }, 85);
     },
     [playSynthChord, stopSynthLoop],
   );
@@ -261,8 +289,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       const safeIndex = ((index % AUDIO_PLAYLIST.length) + AUDIO_PLAYLIST.length) % AUDIO_PLAYLIST.length;
       const track = AUDIO_PLAYLIST[safeIndex];
       setCurrentTrackIndex(safeIndex);
-      setProgress(0);
-      setCurrentTime(0);
+      emitAudioTime(0, 0, true);
       synthTimeRef.current = 0;
       stopSynthLoop();
 
@@ -278,6 +305,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
 
       audio.onloadedmetadata = () => {
         if (audio.duration && Number.isFinite(audio.duration)) {
+          durationRef.current = audio.duration;
           setDuration(audio.duration);
         }
       };
@@ -303,11 +331,14 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       };
 
       audio.ontimeupdate = () => {
-        setCurrentTime(audio.currentTime || 0);
-        if (audio.duration && Number.isFinite(audio.duration)) {
-          setDuration(audio.duration);
-          setProgress((audio.currentTime / audio.duration) * 100);
+        const ct = audio.currentTime || 0;
+        let dur = durationRef.current;
+        if (audio.duration && Number.isFinite(audio.duration) && Math.abs(audio.duration - dur) > 0.25) {
+          dur = audio.duration;
+          durationRef.current = dur;
+          setDuration(dur);
         }
+        emitAudioTime(ct, dur > 0 ? (ct / dur) * 100 : 0);
       };
 
       audio.onerror = () => {
@@ -373,11 +404,8 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const seekTo = useCallback(
     (seconds: number) => {
       const clamped = Math.max(0, Math.min(duration || 46, seconds));
-      setCurrentTime(clamped);
       synthTimeRef.current = clamped;
-      if (duration > 0) {
-        setProgress((clamped / duration) * 100);
-      }
+      emitAudioTime(clamped, duration > 0 ? (clamped / duration) * 100 : 0, true);
       if (!isFallbackSynth && audioElRef.current) {
         try {
           audioElRef.current.currentTime = clamped;
@@ -397,8 +425,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       loadAndPlayTrack(nextIdx);
     } else {
       setCurrentTrackIndex(nextIdx);
-      setProgress(0);
-      setCurrentTime(0);
+      emitAudioTime(0, 0, true);
       synthTimeRef.current = 0;
     }
   }, [ensureWebAudio, loadAndPlayTrack, playSfx]);
@@ -411,8 +438,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       loadAndPlayTrack(prevIdx);
     } else {
       setCurrentTrackIndex(prevIdx);
-      setProgress(0);
-      setCurrentTime(0);
+      emitAudioTime(0, 0, true);
       synthTimeRef.current = 0;
     }
   }, [ensureWebAudio, loadAndPlayTrack, playSfx]);
@@ -437,7 +463,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  // Smooth 60fps currentTime clock for kinetic OLED lyric typing while real MP3 plays
+  // Throttled clock (~12fps) pushed via external store so root tree never re-renders during playback
   useEffect(() => {
     if (!isPlaying || isFallbackSynth) {
       if (rafClockRef.current !== null) {
@@ -451,11 +477,13 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       const audio = audioElRef.current;
       if (audio && !audio.paused) {
         const ct = audio.currentTime || 0;
-        setCurrentTime(ct);
-        if (audio.duration && Number.isFinite(audio.duration)) {
-          setDuration(audio.duration);
-          setProgress((ct / audio.duration) * 100);
+        let dur = durationRef.current;
+        if (audio.duration && Number.isFinite(audio.duration) && Math.abs(audio.duration - dur) > 0.25) {
+          dur = audio.duration;
+          durationRef.current = dur;
+          setDuration(dur);
         }
+        emitAudioTime(ct, dur > 0 ? (ct / dur) * 100 : 0);
       }
       rafClockRef.current = window.requestAnimationFrame(tick);
     };
@@ -482,32 +510,52 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
 
   const currentTrack = AUDIO_PLAYLIST[currentTrackIndex] ?? AUDIO_PLAYLIST[0];
 
+  const contextValue = useMemo<AudioContextValue>(
+    () => ({
+      playlist: AUDIO_PLAYLIST,
+      currentTrackIndex,
+      currentTrack,
+      isPlaying,
+      isMuted,
+      isFallbackSynth,
+      isShuffle,
+      repeatMode,
+      duration,
+      seekTo,
+      togglePlay,
+      toggleShuffle,
+      cycleRepeat,
+      startPlayback,
+      nextTrack,
+      prevTrack,
+      selectTrack,
+      toggleMute,
+      playSfx,
+    }),
+    [
+      currentTrackIndex,
+      currentTrack,
+      isPlaying,
+      isMuted,
+      isFallbackSynth,
+      isShuffle,
+      repeatMode,
+      duration,
+      seekTo,
+      togglePlay,
+      toggleShuffle,
+      cycleRepeat,
+      startPlayback,
+      nextTrack,
+      prevTrack,
+      selectTrack,
+      toggleMute,
+      playSfx,
+    ],
+  );
+
   return (
-    <AudioPlayerContext.Provider
-      value={{
-        playlist: AUDIO_PLAYLIST,
-        currentTrackIndex,
-        currentTrack,
-        isPlaying,
-        isMuted,
-        isFallbackSynth,
-        isShuffle,
-        repeatMode,
-        progress,
-        currentTime,
-        duration,
-        seekTo,
-        togglePlay,
-        toggleShuffle,
-        cycleRepeat,
-        startPlayback,
-        nextTrack,
-        prevTrack,
-        selectTrack,
-        toggleMute,
-        playSfx,
-      }}
-    >
+    <AudioPlayerContext.Provider value={contextValue}>
       {children}
     </AudioPlayerContext.Provider>
   );

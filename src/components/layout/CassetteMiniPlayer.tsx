@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ListMusic, Pause, Play, SkipForward } from 'lucide-react';
-import { useAudioPlayer } from '../../context/AudioContext';
+import { useAudioPlayer, useAudioTime } from '../../context/AudioContext';
 import { useDeviceProfile } from '../../hooks/useDeviceProfile';
 import type { ModuleId } from '../../types/celebration';
 
@@ -16,7 +16,8 @@ export function CassetteMiniPlayer({
   onOpenPlaylist,
   compact = false,
 }: CassetteMiniPlayerProps) {
-  const { currentTrack, isPlaying, progress, togglePlay, nextTrack } = useAudioPlayer();
+  const { currentTrack, isPlaying, togglePlay, nextTrack } = useAudioPlayer();
+  const { progress } = useAudioTime();
   const { prefersReducedMotion } = useDeviceProfile();
 
   const [isHovered, setIsHovered] = useState(false);

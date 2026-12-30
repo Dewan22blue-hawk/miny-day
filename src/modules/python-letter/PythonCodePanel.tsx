@@ -22,7 +22,7 @@ import {
   hasLrcTimestamps,
   parseLrcLyrics,
 } from './lrcParser';
-import { useAudioPlayer } from '../../context/AudioContext';
+import { useAudioPlayer, useAudioTime } from '../../context/AudioContext';
 
 interface PythonCodePanelProps {
   stage: 1 | 2 | 3 | 4;
@@ -89,13 +89,13 @@ export function PythonCodePanel({ stage }: PythonCodePanelProps) {
   const {
     currentTrack,
     isPlaying,
-    currentTime,
     duration,
     seekTo,
     togglePlay,
     nextTrack,
     prevTrack,
   } = useAudioPlayer();
+  const { currentTime } = useAudioTime();
 
   const [tab, setTab] = useState<'lyrics' | 'script'>('lyrics');
   const [heightMode, setHeightMode] = useState<'compact' | 'expanded' | 'collapsed'>('compact');
