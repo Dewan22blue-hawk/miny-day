@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Build output (Vercel builds this automatically via `npm run build`)
+dist/
+
+# Raw unoptimized source videos (keep local originals; optimized web MP4s live in public/videos-web/)
+public/videos/
+
+# OS / Editor
+.DS_Store
+*.local

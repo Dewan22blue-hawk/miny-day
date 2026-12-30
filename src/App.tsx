@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { AudioProvider } from './context/AudioContext';
 import { useThemeColor } from './hooks/useThemeColor';
 import { NavigationDock } from './components/layout/NavigationDock';
@@ -66,15 +66,13 @@ function CelebrationShell() {
         />
       )}
 
-      <AnimatePresence mode="wait">
-        <motion.main
-          key={activeModule}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.28 }}
-          className="min-h-[100dvh] w-full"
-        >
+      <motion.main
+        key={activeModule}
+        initial={{ opacity: 0.92 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.22 }}
+        className="min-h-[100dvh] w-full"
+      >
           {activeModule === 'scrapbook' && (
             <Suspense
               fallback={
@@ -152,8 +150,7 @@ function CelebrationShell() {
               <GalleryView onOpenPhoto={(items, index) => openLightbox(items, index)} />
             </Suspense>
           )}
-        </motion.main>
-      </AnimatePresence>
+      </motion.main>
 
       <NavigationDock activeModule={activeModule} onSelect={navigateTo} hidden={isMuseum} />
 

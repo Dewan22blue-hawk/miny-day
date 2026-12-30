@@ -1,10 +1,14 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Play, Sparkles } from 'lucide-react';
+import { Film, Play, Sparkles } from 'lucide-react';
 import { CELEBRATION_META, CHAPTER_LABELS } from '../../data/memories';
 import { ALBUM_COLLECTIONS, HIGHLIGHT_PHOTOS } from '../../data/photoManifest';
+import { VIDEO_MEMORIES } from '../../data/videos';
 import type { AlbumPhoto, MemoryChapter, MemoryItem } from '../../types/celebration';
 import { TiltPhotoCard } from './TiltPhotoCard';
+import { LivingPolaroidVideoSection } from './LivingPolaroidVideoSection';
+import { PrivateTheaterModal } from './PrivateTheaterModal';
+import { CinematicMontageModal } from './CinematicMontageModal';
 import { RimaGlowUpTransition } from '../../components/gallery/RimaGlowUpTransition';
 import { AutoAlbumSlider } from '../../components/gallery/AutoAlbumSlider';
 import { RecapAlbumModal } from '../../components/gallery/RecapAlbumModal';
@@ -33,6 +37,8 @@ function photoToMemory(p: AlbumPhoto, idx: number): MemoryItem {
 export default function GalleryView({ onOpenPhoto }: GalleryViewProps) {
   const [activeChapter, setActiveChapter] = useState<'all' | MemoryChapter>('all');
   const [recapOpen, setRecapOpen] = useState(false);
+  const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
+  const [cinematicOpen, setCinematicOpen] = useState(false);
 
   const highlightMemories = useMemo(
     () => HIGHLIGHT_PHOTOS.map((p, idx) => photoToMemory(p, idx)),
@@ -70,14 +76,28 @@ export default function GalleryView({ onOpenPhoto }: GalleryViewProps) {
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setRecapOpen(true)}
-              className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-2xl bg-gold-light px-6 py-3 text-sm font-bold text-ink shadow-paper transition-transform active:scale-95 hover:opacity-95"
-            >
-              <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-              <span>Putar Recap Album Terbaik</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  const el = document.getElementById('gallery-videos');
+                  el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-2xl border border-gold-light/55 bg-crimson-deep/85 px-5 py-3 text-sm font-semibold text-paper shadow-paper transition-colors hover:bg-crimson-deep"
+              >
+                <Film className="h-4 w-4 text-gold-light" aria-hidden="true" />
+                <span>Video Kita ({VIDEO_MEMORIES.length})</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setRecapOpen(true)}
+                className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-2xl bg-gold-light px-6 py-3 text-sm font-bold text-ink shadow-paper transition-transform active:scale-95 hover:opacity-95"
+              >
+                <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                <span>Putar Recap Album Terbaik</span>
+              </button>
+            </div>
           </div>
         </header>
 
@@ -146,7 +166,14 @@ export default function GalleryView({ onOpenPhoto }: GalleryViewProps) {
           </div>
         </section>
 
-        {/* SECTION 2: Rima Cilik -> Rima Dewasa Interactive Glow-Up Transition */}
+        {/* SECTION 2: Living Polaroids & Denara Private Screening Theater */}
+        <LivingPolaroidVideoSection
+          videos={VIDEO_MEMORIES}
+          onSelectVideo={(idx) => setActiveVideoIndex(idx)}
+          onPlayAllCinematic={() => setCinematicOpen(true)}
+        />
+
+        {/* SECTION 3: Rima Cilik -> Rima Dewasa Interactive Glow-Up Transition */}
         <RimaGlowUpTransition />
 
         {/* SECTION 3: Automatic Folder Album Sliders */}
@@ -175,6 +202,19 @@ export default function GalleryView({ onOpenPhoto }: GalleryViewProps) {
       </div>
 
       <RecapAlbumModal open={recapOpen} onClose={() => setRecapOpen(false)} />
+
+      <PrivateTheaterModal
+        videos={VIDEO_MEMORIES}
+        activeIndex={activeVideoIndex}
+        onClose={() => setActiveVideoIndex(null)}
+        onNavigate={(nextIdx) => setActiveVideoIndex(nextIdx)}
+      />
+
+      <CinematicMontageModal
+        open={cinematicOpen}
+        videos={VIDEO_MEMORIES}
+        onClose={() => setCinematicOpen(false)}
+      />
     </div>
   );
 }

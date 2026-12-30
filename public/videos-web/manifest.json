@@ -1,0 +1,156 @@
+[
+  {
+    "index": 1,
+    "sourceName": "1d4efa8b58e54cb5993f166d4744f067.MOV",
+    "slug": "01-1d4efa8b58e54cb5993f166d4744f067",
+    "videoUrl": "/videos-web/01-1d4efa8b58e54cb5993f166d4744f067.mp4",
+    "posterUrl": "/videos-web/posters/01-1d4efa8b58e54cb5993f166d4744f067.jpg",
+    "durationSeconds": 13.0,
+    "durationLabel": "00:13",
+    "orientation": "portrait",
+    "sizeMB": 1.61
+  },
+  {
+    "index": 2,
+    "sourceName": "586638bb9e3444faa4b3f818782b684f.MOV",
+    "slug": "02-586638bb9e3444faa4b3f818782b684f",
+    "videoUrl": "/videos-web/02-586638bb9e3444faa4b3f818782b684f.mp4",
+    "posterUrl": "/videos-web/posters/02-586638bb9e3444faa4b3f818782b684f.jpg",
+    "durationSeconds": 15.0,
+    "durationLabel": "00:15",
+    "orientation": "portrait",
+    "sizeMB": 1.76
+  },
+  {
+    "index": 3,
+    "sourceName": "765764edc23e4f508b712938f959e4b7.MOV",
+    "slug": "03-765764edc23e4f508b712938f959e4b7",
+    "videoUrl": "/videos-web/03-765764edc23e4f508b712938f959e4b7.mp4",
+    "posterUrl": "/videos-web/posters/03-765764edc23e4f508b712938f959e4b7.jpg",
+    "durationSeconds": 15.0,
+    "durationLabel": "00:15",
+    "orientation": "portrait",
+    "sizeMB": 2.2
+  },
+  {
+    "index": 4,
+    "sourceName": "IMG_0872.MOV",
+    "slug": "04-img-0872",
+    "videoUrl": "/videos-web/04-img-0872.mp4",
+    "posterUrl": "/videos-web/posters/04-img-0872.jpg",
+    "durationSeconds": 28.3,
+    "durationLabel": "00:28",
+    "orientation": "landscape",
+    "sizeMB": 6.18
+  },
+  {
+    "index": 5,
+    "sourceName": "IMG_0873.MOV",
+    "slug": "05-img-0873",
+    "videoUrl": "/videos-web/05-img-0873.mp4",
+    "posterUrl": "/videos-web/posters/05-img-0873.jpg",
+    "durationSeconds": 25.6,
+    "durationLabel": "00:26",
+    "orientation": "portrait",
+    "sizeMB": 4.15
+  },
+  {
+    "index": 6,
+    "sourceName": "IMG_0880.MOV",
+    "slug": "06-img-0880",
+    "videoUrl": "/videos-web/06-img-0880.mp4",
+    "posterUrl": "/videos-web/posters/06-img-0880.jpg",
+    "durationSeconds": 3.8,
+    "durationLabel": "00:04",
+    "orientation": "portrait",
+    "sizeMB": 0.74
+  },
+  {
+    "index": 7,
+    "sourceName": "IMG_0881.MOV",
+    "slug": "07-img-0881",
+    "videoUrl": "/videos-web/07-img-0881.mp4",
+    "posterUrl": "/videos-web/posters/07-img-0881.jpg",
+    "durationSeconds": 40.4,
+    "durationLabel": "00:40",
+    "orientation": "portrait",
+    "sizeMB": 8.2
+  },
+  {
+    "index": 8,
+    "sourceName": "IMG_1387.MOV",
+    "slug": "08-img-1387",
+    "videoUrl": "/videos-web/08-img-1387.mp4",
+    "posterUrl": "/videos-web/posters/08-img-1387.jpg",
+    "durationSeconds": 14.4,
+    "durationLabel": "00:14",
+    "orientation": "landscape",
+    "sizeMB": 4.84
+  },
+  {
+    "index": 9,
+    "sourceName": "IMG_9144.MOV",
+    "slug": "09-img-9144",
+    "videoUrl": "/videos-web/09-img-9144.mp4",
+    "posterUrl": "/videos-web/posters/09-img-9144.jpg",
+    "durationSeconds": 8.7,
+    "durationLabel": "00:09",
+    "orientation": "landscape",
+    "sizeMB": 0.71
+  },
+  {
+    "index": 10,
+    "sourceName": "IMG_9243.MOV",
+    "slug": "10-img-9243",
+    "videoUrl": "/videos-web/10-img-9243.mp4",
+    "posterUrl": "/videos-web/posters/10-img-9243.jpg",
+    "durationSeconds": 7.5,
+    "durationLabel": "00:08",
+    "orientation": "landscape",
+    "sizeMB": 1.5
+  },
+  {
+    "index": 11,
+    "sourceName": "IMG_9244.MOV",
+    "slug": "11-img-9244",
+    "videoUrl": "/videos-web/11-img-9244.mp4",
+    "posterUrl": "/videos-web/posters/11-img-9244.jpg",
+    "durationSeconds": 11.1,
+    "durationLabel": "00:11",
+    "orientation": "landscape",
+    "sizeMB": 1.94
+  },
+  {
+    "index": 12,
+    "sourceName": "IMG_9274.MOV",
+    "slug": "12-img-9274",
+    "videoUrl": "/videos-web/12-img-9274.mp4",
+    "posterUrl": "/videos-web/posters/12-img-9274.jpg",
+    "durationSeconds": 7.2,
+    "durationLabel": "00:07",
+    "orientation": "portrait",
+    "sizeMB": 1.17
+  },
+  {
+    "index": 13,
+    "sourceName": "IMG_9305.MOV",
+    "slug": "13-img-9305",
+    "videoUrl": "/videos-web/13-img-9305.mp4",
+    "posterUrl": "/videos-web/posters/13-img-9305.jpg",
+    "durationSeconds": 10.2,
+    "durationLabel": "00:10",
+    "orientation": "portrait",
+    "sizeMB": 2.19
+  },
+  {
+    "index": 14,
+    "sourceName": "IMG_9666.mov",
+    "slug": "14-img-9666",
+    "videoUrl": "/videos-web/14-img-9666.mp4",
+    "posterUrl": "/videos-web/posters/14-img-9666.jpg",
+    "durationSeconds": 12.2,
+    "durationLabel": "00:12",
+    "orientation": "landscape",
+    "sizeMB": 1.8
+  }
+]
